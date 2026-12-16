@@ -1186,6 +1186,21 @@
                     "icon": "mdi:hexagon-multiple-outline"
                   }
                 ]
+              },
+              {
+                "type": "custom:decluttering-card",
+                "template": "light_tile",
+                "variables": [
+                  {
+                    "ent": "light.room12_desk_lights"
+                  },
+                  {
+                    "name": "room12 Desk Lights"
+                  },
+                  {
+                    "icon": "mdi:desk-lamp"
+                  }
+                ]
               }
             ],
             "columns": 2
@@ -4039,7 +4054,14 @@
               {
                 "color": "var(--contrast8)"
               }
-            ]
+            ],
+            "custom_fields": {
+              "slider": [
+                {
+                  "visibility": "[[[ const m = entity && entity.attributes.supported_color_modes; return m && m.every(x => x === 'onoff') ? 'hidden' : 'visible' ]]]"
+                }
+              ]
+            }
           },
           "state": [
             {
