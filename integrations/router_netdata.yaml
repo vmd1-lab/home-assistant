@@ -1,0 +1,42 @@
+# Router (OpenWrt) metrics from Netdata at http://0.0.0.0/netdata/ . One request every 30 s feeds all sensors.
+rest:
+  - resource: http://0.0.0.0/netdata/api/v1/allmetrics?format=json
+    scan_interval: 30
+    timeout: 15
+    sensor:
+      - name: Router WAN Download
+        unique_id: router_wan_download
+        unit_of_measurement: Mbit/s
+        device_class: data_rate
+        state_class: measurement
+        value_template: "{{ value_json['net.wan'].dimensions.received.value | float(0) | abs | round(2) }}"
+      - name: Router WAN Upload
+        unique_id: router_wan_upload
+        unit_of_measurement: Mbit/s
+        device_class: data_rate
+        state_class: measurement
+        value_template: "{{ value_json['net.wan'].dimensions.sent.value | float(0) | abs | round(2) }}"
+      - name: Router WAN Latency
+        unique_id: router_wan_latency
+        unit_of_measurement: ms
+        device_class: duration
+        state_class: measurement
+        value_template: "{{ value_json['uplink.ping_latency'].dimensions['uplink.ping_latency.wan'].value | float(none) }}"
+      - name: Router CPU
+        unique_id: router_cpu
+        unit_of_measurement: "%"
+        state_class: measurement
+        value_template: "{{ (100 - value_json['system.cpu'].dimensions.idle.value | float(0)) | round(1) }}"
+      - name: Router Memory Used
+        unique_id: router_memory_used
+        unit_of_measurement: "%"
+        state_class: measurement
+        value_template: >-
+          {% set d = value_json['system.ram'].dimensions %}
+          {{ (d.used.value | float(0) / (d.used.value | float(0) + d.free.value | float(0) + d.cached.value | float(0) + d.buffers.value | float(0)) * 100) | round(1) }}
+      - name: Router Temperature
+        unique_id: router_temperature
+        unit_of_measurement: "°C"
+        device_class: temperature
+        state_class: measurement
+        value_template: "{{ value_json['sensors.temperature'].dimensions.average.value | float(none) | round(1) }}"

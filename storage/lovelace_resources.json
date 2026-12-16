@@ -1,0 +1,139 @@
+{
+  "items": [
+    {
+      "url": "/local/community/home-assistant-sun-card/home-assistant-sun-card.js?v=366482637014",
+      "type": "module",
+      "id": "serial"
+    },
+    {
+      "url": "/browser_mod.js?automatically-added",
+      "type": "module",
+      "id": "serial"
+    },
+    {
+      "url": "/wiser/wiser-schedule-card.js?v=2.1.9",
+      "type": "module",
+      "id": "serial"
+    },
+    {
+      "url": "/wiser/wiser-zigbee-card.js?v=3.0.12",
+      "type": "module",
+      "id": "serial"
+    },
+    {
+      "url": "/local/community/clock-weather-card/clock-weather-card.js?v=522634019285",
+      "type": "module",
+      "id": "serial"
+    },
+    {
+      "url": "/local/community/simple-thermostat/simple-thermostat.js?v=158654878250",
+      "type": "module",
+      "id": "serial"
+    },
+    {
+      "url": "/local/community/bar-card/bar-card.js?v=163363577320",
+      "type": "module",
+      "id": "serial"
+    },
+    {
+      "url": "/local/community/swipe-card/swipe-card.js?v=192732887500",
+      "type": "module",
+      "id": "serial"
+    },
+    {
+      "url": "/local/community/HA-Firemote/HA-Firemote.js?v=536329656413",
+      "type": "module",
+      "id": "serial"
+    },
+    {
+      "url": "/local/community/lovelace-mushroom/mushroom.js?v=444350375-v5.4.0",
+      "type": "module",
+      "id": "serial"
+    },
+    {
+      "id": "serial",
+      "url": "/local/community/mushroom-strategy/mushroom-strategy.js?v=619284862210",
+      "type": "module"
+    },
+    {
+      "id": "serial",
+      "url": "/local/community/mini-graph-card/mini-graph-card-bundle.js?v=1512800620121",
+      "type": "module"
+    },
+    {
+      "id": "serial",
+      "url": "/local/community/lovelace-card-mod/card-mod.js?v=190927524343",
+      "type": "module"
+    },
+    {
+      "id": "serial",
+      "url": "/local/community/button-card/button-card.js?v=146194325-v7.1.1",
+      "type": "module"
+    },
+    {
+      "id": "serial",
+      "url": "/local/community/my-cards/my-cards.js?v=399108901106",
+      "type": "module"
+    },
+    {
+      "id": "serial",
+      "url": "/local/community/hass-swipe-navigation/swipe-navigation.js?v=5017254791142",
+      "type": "module"
+    },
+    {
+      "id": "serial",
+      "url": "/local/community/default-dashboard/default-dashboard.js?v=567030726111",
+      "type": "module"
+    },
+    {
+      "id": "serial",
+      "url": "/local/community/Bubble-Card/bubble-card.js?v=680112919-v3.4.3",
+      "type": "module"
+    },
+    {
+      "id": "serial",
+      "url": "/local/community/lovelace-layout-card/layout-card.js?v=156434866245",
+      "type": "module"
+    },
+    {
+      "id": "serial",
+      "url": "/local/community/lovelace-paper-buttons-row/paper-buttons-row.js?v=244872232220",
+      "type": "module"
+    },
+    {
+      "id": "serial",
+      "url": "/local/community/vacuum-card/vacuum-card.js?v=2612912952101",
+      "type": "module"
+    },
+    {
+      "id": "serial",
+      "url": "/local/community/ha-floorplan/floorplan.js?v=1883234941047",
+      "type": "module"
+    },
+    {
+      "id": "serial",
+      "url": "/local/community/stack-in-card/stack-in-card.js?v=248954055020",
+      "type": "module"
+    },
+    {
+      "id": "serial",
+      "url": "/local/community/decluttering-card/decluttering-card.js?v=188686483100",
+      "type": "module"
+    },
+    {
+      "id": "serial",
+      "url": "/local/community/GoogleFindMy-Card/googlefindmy-card.js?v=1067541591110",
+      "type": "module"
+    },
+    {
+      "id": "serial",
+      "url": "/wiser/wiser-controls-card.js?v=1.0.5",
+      "type": "module"
+    },
+    {
+      "id": "serial",
+      "url": "/bambu_lab/ha-bambulab-cards.js?v=1.0.3",
+      "type": "module"
+    }
+  ]
+}

@@ -1,0 +1,23 @@
+sensor:
+#    - platform: template
+#      sensors:
+#        room8temp:
+#            value_template: "{{ state_attr('climate.wiser_room8', 'current_temperature') }}"
+#            unit_of_measurement: '°C'
+#            friendly_name: 'room8 Temp'
+#        room7roomtemp:
+#            value_template: "{{ state_attr('climate.wiser_room7_room', 'current_temperature') }}"
+#            unit_of_measurement: '°C'
+#            friendly_name: 'room7 + room Temp'
+#        roomtemp:
+#            value_template: "{{ state_attr('climate.wiser_room9', 'current_temperature') }}"
+#            unit_of_measurement: '°C'
+#            friendly_name: 'room9 Temp'
+#        person1sbedtemp:
+#            value_template: "{{ state_attr('climate.wiser_room12', 'current_temperature') }}"
+#            unit_of_measurement: '°C'
+#            friendly_name: "room12 Room Temp"
+#        person2sbedtemp:
+#            value_template: "{{ state_attr('climate.wiser_room10', 'current_temperature') }}"
+#            unit_of_measurement: '°C'
+#            friendly_name: "room10 Room Temp"

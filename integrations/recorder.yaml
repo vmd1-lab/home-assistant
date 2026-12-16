@@ -1,0 +1,9 @@
+recorder:
+  include:
+    domains:
+      - media_player
+      - binary_sensor
+      - light
+      - switch
+      - climate
+      - sensor

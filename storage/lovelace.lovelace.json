@@ -1,0 +1,6094 @@
+{
+  "config": {
+    "views": [
+      {
+        "theme": "Rounded",
+        "title": "Home",
+        "type": "custom:vertical-layout",
+        "badges": [],
+        "cards": [
+          {
+            "type": "vertical-stack",
+            "cards": [
+              {
+                "type": "vertical-stack",
+                "cards": [
+                  {
+                    "type": "custom:button-card",
+                    "name": "Home",
+                    "styles": {
+                      "card": [
+                        {
+                          "background": "none"
+                        },
+                        {
+                          "padding": "16px 0"
+                        },
+                        {
+                          "--mdc-ripple-press-opacity": 0
+                        }
+                      ],
+                      "name": [
+                        {
+                          "font-size": "32px"
+                        },
+                        {
+                          "color": "var(--contrast20)"
+                        }
+                      ]
+                    }
+                  },
+                  {
+                    "type": "custom:mushroom-chips-card",
+                    "chips": [
+                      {
+                        "type": "weather",
+                        "entity": "weather.forecast_home",
+                        "show_temperature": false,
+                        "show_conditions": true
+                      },
+                      {
+                        "type": "spacer"
+                      },
+                      {
+                        "type": "action",
+                        "tap_action": {
+                          "action": "navigate",
+                          "navigation_path": "/map"
+                        },
+                        "icon": "mdi:map"
+                      },
+                      {
+                        "type": "action",
+                        "icon": "mdi:lan",
+                        "tap_action": {
+                          "action": "navigate",
+                          "navigation_path": "/lovelace/network"
+                        }
+                      },
+                      {
+                        "type": "template",
+                        "icon": "mdi:account",
+                        "tap_action": {
+                          "action": "navigate",
+                          "navigation_path": "/lovelace/people"
+                        },
+                        "double_tap_action": {
+                          "action": "toggle"
+                        },
+                        "entity": "input_boolean.away_mode"
+                      },
+                      {
+                        "type": "template",
+                        "content": "{{now().strftime('%H:%M')}} {{now().strftime('%a %d %h')}}",
+                        "picture": "",
+                        "icon": "mdi:calendar-clock",
+                        "tap_action": {
+                          "action": "none"
+                        },
+                        "hold_action": {
+                          "action": "none"
+                        },
+                        "double_tap_action": {
+                          "action": "none"
+                        }
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "type": "custom:swipe-card",
+                "card_width": "calc(100% - 22px)",
+                "parameters": {
+                  "centeredSlides": true,
+                  "slidesPerView": "auto",
+                  "spaceBetween": 8,
+                  "initialSlide": 0
+                },
+                "cards": [
+                  {
+                    "type": "sensor",
+                    "entity": "sensor.room8temp",
+                    "hours_to_show": 24,
+                    "detail": 1,
+                    "graph": "line",
+                    "name": "room8",
+                    "icon": "none",
+                    "card_mod": {
+                      "class": "graph"
+                    }
+                  },
+                  {
+                    "type": "sensor",
+                    "entity": "sensor.room7roomtemp",
+                    "hours_to_show": 24,
+                    "detail": 1,
+                    "graph": "line",
+                    "name": "room7 + room",
+                    "icon": "none",
+                    "card_mod": {
+                      "class": "graph"
+                    }
+                  },
+                  {
+                    "type": "sensor",
+                    "entity": "sensor.roomtemp",
+                    "hours_to_show": 24,
+                    "detail": 1,
+                    "graph": "line",
+                    "name": "room9",
+                    "icon": "none",
+                    "card_mod": {
+                      "class": "graph"
+                    }
+                  },
+                  {
+                    "type": "sensor",
+                    "entity": "sensor.person1sbedtemp",
+                    "hours_to_show": 24,
+                    "detail": 1,
+                    "graph": "line",
+                    "name": "room12",
+                    "icon": "none",
+                    "card_mod": {
+                      "class": "graph"
+                    }
+                  },
+                  {
+                    "type": "sensor",
+                    "entity": "sensor.person2sbedtemp",
+                    "hours_to_show": 24,
+                    "detail": 1,
+                    "graph": "line",
+                    "name": "room10",
+                    "icon": "none",
+                    "card_mod": {
+                      "class": "graph"
+                    }
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "columns": 4,
+            "type": "grid",
+            "cards": [
+              {
+                "type": "custom:button-card",
+                "icon": "mdi:security",
+                "aspect_ratio": "1/1",
+                "tap_action": {
+                  "action": "navigate",
+                  "navigation_path": "/lovelace/cctv",
+                  "haptic": "medium"
+                },
+                "styles": {
+                  "card": [
+                    {
+                      "border-radius": "24px"
+                    },
+                    {
+                      "background-color": "var(--blue)"
+                    }
+                  ],
+                  "icon": [
+                    {
+                      "color": "var(--black)"
+                    }
+                  ]
+                }
+              },
+              {
+                "type": "custom:button-card",
+                "icon": "mdi:printer-3d",
+                "aspect_ratio": "1/1",
+                "tap_action": {
+                  "action": "navigate",
+                  "navigation_path": "/lovelace/printer",
+                  "haptic": "medium"
+                },
+                "styles": {
+                  "card": [
+                    {
+                      "border-radius": "24px"
+                    },
+                    {
+                      "background-color": "var(--green)"
+                    }
+                  ],
+                  "icon": [
+                    {
+                      "color": "var(--black)"
+                    }
+                  ]
+                }
+              },
+              {
+                "type": "custom:button-card",
+                "icon": "mdi:speaker-multiple",
+                "aspect_ratio": "1/1",
+                "tap_action": {
+                  "action": "navigate",
+                  "navigation_path": "/lovelace/speakers",
+                  "haptic": "medium"
+                },
+                "styles": {
+                  "card": [
+                    {
+                      "border-radius": "24px"
+                    },
+                    {
+                      "background-color": "var(--yellow)"
+                    }
+                  ],
+                  "icon": [
+                    {
+                      "color": "var(--black)"
+                    }
+                  ]
+                }
+              },
+              {
+                "type": "custom:button-card",
+                "icon": "mdi:thermometer",
+                "aspect_ratio": "1/1",
+                "tap_action": {
+                  "action": "navigate",
+                  "navigation_path": "/lovelace/heating",
+                  "haptic": "medium"
+                },
+                "styles": {
+                  "card": [
+                    {
+                      "border-radius": "24px"
+                    },
+                    {
+                      "background-color": "var(--white)"
+                    }
+                  ],
+                  "icon": [
+                    {
+                      "color": "var(--black)"
+                    }
+                  ]
+                }
+              }
+            ]
+          },
+          {
+            "square": false,
+            "type": "grid",
+            "cards": [
+              {
+                "type": "custom:decluttering-card",
+                "template": "home_room_tile",
+                "variables": [
+                  {
+                    "room_name": "room8"
+                  },
+                  {
+                    "media_entity": "media_player.room8_tv"
+                  },
+                  {
+                    "climate_entity": "climate.wiser_room8"
+                  },
+                  {
+                    "temp_sensor": "sensor.room8temp"
+                  },
+                  {
+                    "room_icon": "mdi:sofa-outline"
+                  },
+                  {
+                    "nav_path": "/lovelace/room8"
+                  },
+                  {
+                    "tv_nav_path": "/lovelace/room8"
+                  },
+                  {
+                    "card_bg": "var(--green)"
+                  },
+                  {
+                    "card_bg_on": "var(--yellow)"
+                  },
+                  {
+                    "text_color": "var(--black)"
+                  },
+                  {
+                    "button_bg": "black"
+                  },
+                  {
+                    "icon_color": "var(--green)"
+                  }
+                ]
+              },
+              {
+                "type": "custom:decluttering-card",
+                "template": "home_room_tile_light",
+                "variables": [
+                  {
+                    "room_name": "room7 + room"
+                  },
+                  {
+                    "media_entity": "media_player.room7_display"
+                  },
+                  {
+                    "climate_entity": "climate.wiser_room7_room"
+                  },
+                  {
+                    "temp_sensor": "sensor.room7roomtemp"
+                  },
+                  {
+                    "room_icon": "mdi:food-outline"
+                  },
+                  {
+                    "nav_path": "/lovelace/room7"
+                  },
+                  {
+                    "light_entity": "light.room7_room_lights"
+                  },
+                  {
+                    "card_bg": "var(--purple)"
+                  },
+                  {
+                    "card_bg_on": "var(--yellow)"
+                  },
+                  {
+                    "text_color": "var(--black)"
+                  },
+                  {
+                    "button_bg": "black"
+                  },
+                  {
+                    "icon_color": "var(--purple)"
+                  }
+                ]
+              },
+              {
+                "type": "custom:button-card",
+                "name": "room3",
+                "icon": "mdi:desk",
+                "entity": "sensor.room3_temp",
+                "tap_action": {
+                  "action": "navigate",
+                  "navigation_path": "/lovelace/room3"
+                },
+                "styles": {
+                  "grid": [
+                    {
+                      "grid-template-areas": "\"i temp\" \"n hum\""
+                    },
+                    {
+                      "grid-template-columns": "1fr 1fr"
+                    },
+                    {
+                      "grid-template-rows": "1fr min-content min-content"
+                    }
+                  ],
+                  "icon": [
+                    {
+                      "width": "24px"
+                    },
+                    {
+                      "color": "var(--contrast20)"
+                    }
+                  ],
+                  "img_cell": [
+                    {
+                      "justify-content": "flex-start"
+                    },
+                    {
+                      "margin-top": "0px"
+                    }
+                  ],
+                  "name": [
+                    {
+                      "justify-self": "start"
+                    },
+                    {
+                      "font-size": "14px"
+                    },
+                    {
+                      "margin-top": "0px"
+                    },
+                    {
+                      "color": "var(--contrast20)"
+                    }
+                  ],
+                  "card": [
+                    {
+                      "height": "84px"
+                    },
+                    {
+                      "border-radius": "24px"
+                    },
+                    {
+                      "padding": "8px 16px 19px 20px"
+                    },
+                    {
+                      "background-color": "var(--contrast2)"
+                    },
+                    {
+                      "--mdc-ripple-press-opacity": 0
+                    }
+                  ],
+                  "custom_fields": {
+                    "temp": [
+                      {
+                        "align-self": "start"
+                      },
+                      {
+                        "justify-self": "end"
+                      },
+                      {
+                        "font-size": "13px"
+                      },
+                      {
+                        "font-weight": 500
+                      },
+                      {
+                        "margin": "4px 0 0px 0"
+                      },
+                      {
+                        "color": "var(--contrast20)"
+                      }
+                    ]
+                  }
+                },
+                "custom_fields": {
+                  "temp": "[[[\nreturn `<ha-icon\n  icon=\"${/boost/i.test((states['climate.wiser_room3'])?.attributes?.preset_mode||'') ? 'mdi:fire' : (((states['climate.wiser_room3'])?.attributes?.hvac_action ? (states['climate.wiser_room3'])?.attributes.hvac_action==='heating' : ((states['climate.wiser_room3'])?.attributes?.temperature>(states['climate.wiser_room3'])?.attributes?.current_temperature)) ? 'mdi:thermometer-chevron-up' : 'mdi:thermometer')}\"\n  style=\"width: 18px; height: 18px; color: var(--contrast20);\">\n  </ha-icon><span>${(isNaN(parseFloat(states['sensor.room3_temp']?.state)) ? '--' : parseFloat(states['sensor.room3_temp'].state).toFixed(0))}°C</span>`\n]]]\n"
+                }
+              },
+              {
+                "type": "custom:button-card",
+                "name": "room4",
+                "icon": "mdi:grass",
+                "tap_action": {
+                  "action": "navigate",
+                  "navigation_path": "/lovelace/room4"
+                },
+                "styles": {
+                  "grid": [
+                    {
+                      "grid-template-areas": "\"i temp\" \"n hum\""
+                    },
+                    {
+                      "grid-template-columns": "1fr 1fr"
+                    },
+                    {
+                      "grid-template-rows": "1fr min-content min-content"
+                    }
+                  ],
+                  "icon": [
+                    {
+                      "width": "24px"
+                    },
+                    {
+                      "color": "var(--contrast20)"
+                    }
+                  ],
+                  "img_cell": [
+                    {
+                      "justify-content": "flex-start"
+                    },
+                    {
+                      "margin-top": "0px"
+                    }
+                  ],
+                  "name": [
+                    {
+                      "justify-self": "start"
+                    },
+                    {
+                      "font-size": "14px"
+                    },
+                    {
+                      "margin-top": "0px"
+                    },
+                    {
+                      "color": "var(--contrast20)"
+                    }
+                  ],
+                  "card": [
+                    {
+                      "height": "84px"
+                    },
+                    {
+                      "border-radius": "24px"
+                    },
+                    {
+                      "padding": "8px 16px 19px 20px"
+                    },
+                    {
+                      "background-color": "var(--contrast2)"
+                    },
+                    {
+                      "--mdc-ripple-press-opacity": 0
+                    }
+                  ],
+                  "custom_fields": {
+                    "temp": [
+                      {
+                        "align-self": "start"
+                      },
+                      {
+                        "justify-self": "end"
+                      },
+                      {
+                        "font-size": "13px"
+                      },
+                      {
+                        "font-weight": 500
+                      },
+                      {
+                        "margin": "4px 0 0px 0"
+                      },
+                      {
+                        "color": "var(--contrast20)"
+                      }
+                    ]
+                  }
+                },
+                "custom_fields": {
+                  "temp": "[[[\nreturn `<ha-icon\n  icon=\"mdi:thermometer\"\n  style=\"width: 18px; height: 18px; color: var(--contrast20);\">\n  </ha-icon><span>${(isNaN(parseFloat(states['sensor.outdoor_temp']?.state)) ? '--' : parseFloat(states['sensor.outdoor_temp'].state).toFixed(0))}°C</span>`\n]]]\n"
+                }
+              },
+              {
+                "type": "custom:decluttering-card",
+                "template": "home_room_tile_light",
+                "variables": [
+                  {
+                    "room_name": "room9"
+                  },
+                  {
+                    "media_entity": "media_player.room12"
+                  },
+                  {
+                    "climate_entity": "climate.wiser_room12"
+                  },
+                  {
+                    "temp_sensor": "sensor.roomtemp"
+                  },
+                  {
+                    "room_icon": "mdi:bed-king-outline"
+                  },
+                  {
+                    "nav_path": "/lovelace/room9"
+                  },
+                  {
+                    "light_entity": "input_boolean.room9_lights"
+                  },
+                  {
+                    "card_bg": "var(--red)"
+                  },
+                  {
+                    "card_bg_on": "var(--yellow)"
+                  },
+                  {
+                    "text_color": "var(--black)"
+                  },
+                  {
+                    "button_bg": "black"
+                  },
+                  {
+                    "icon_color": "var(--red)"
+                  }
+                ]
+              },
+              {
+                "type": "custom:decluttering-card",
+                "template": "home_room_tile_light",
+                "variables": [
+                  {
+                    "room_name": "room12"
+                  },
+                  {
+                    "media_entity": "media_player.room12"
+                  },
+                  {
+                    "climate_entity": "climate.wiser_room12"
+                  },
+                  {
+                    "temp_sensor": "sensor.person1sbedtemp"
+                  },
+                  {
+                    "room_icon": "mdi:death-star-variant"
+                  },
+                  {
+                    "nav_path": "/lovelace/room12"
+                  },
+                  {
+                    "light_entity": "light.room12_lights"
+                  },
+                  {
+                    "card_bg": "var(--blue)"
+                  },
+                  {
+                    "card_bg_on": "var(--yellow)"
+                  },
+                  {
+                    "text_color": "var(--black)"
+                  },
+                  {
+                    "button_bg": "black"
+                  },
+                  {
+                    "icon_color": "var(--blue)"
+                  }
+                ]
+              },
+              {
+                "type": "custom:decluttering-card",
+                "template": "home_room_tile_light",
+                "variables": [
+                  {
+                    "room_name": "room10"
+                  },
+                  {
+                    "media_entity": "media_player.room10_display"
+                  },
+                  {
+                    "climate_entity": "climate.wiser_room12"
+                  },
+                  {
+                    "temp_sensor": "sensor.person2sbedtemp"
+                  },
+                  {
+                    "room_icon": "mdi:bed-double-outline"
+                  },
+                  {
+                    "nav_path": "/lovelace/room10"
+                  },
+                  {
+                    "light_entity": "light.room10_lights"
+                  },
+                  {
+                    "card_bg": "var(--green)"
+                  },
+                  {
+                    "card_bg_on": "var(--yellow)"
+                  },
+                  {
+                    "text_color": "var(--black)"
+                  },
+                  {
+                    "button_bg": "black"
+                  },
+                  {
+                    "icon_color": "var(--green)"
+                  }
+                ]
+              },
+              {
+                "type": "custom:decluttering-card",
+                "template": "home_room_tile",
+                "variables": [
+                  {
+                    "room_name": "room5"
+                  },
+                  {
+                    "media_entity": "media_player.room7_display"
+                  },
+                  {
+                    "climate_entity": "climate.wiser_room5"
+                  },
+                  {
+                    "temp_sensor": "sensor.room5_temp"
+                  },
+                  {
+                    "room_icon": "mdi:projector"
+                  },
+                  {
+                    "nav_path": "/lovelace/room5"
+                  },
+                  {
+                    "tv_nav_path": "/lovelace/room5"
+                  },
+                  {
+                    "card_bg": "var(--purple)"
+                  },
+                  {
+                    "card_bg_on": "var(--yellow)"
+                  },
+                  {
+                    "text_color": "var(--black)"
+                  },
+                  {
+                    "button_bg": "black"
+                  },
+                  {
+                    "icon_color": "var(--purple)"
+                  }
+                ]
+              },
+              {
+                "type": "custom:button-card",
+                "name": "room6",
+                "icon": "mdi:stairs",
+                "tap_action": {
+                  "action": "navigate",
+                  "navigation_path": "/lovelace/room6"
+                },
+                "styles": {
+                  "icon": [
+                    {
+                      "width": "24px"
+                    },
+                    {
+                      "color": "var(--contrast20)"
+                    }
+                  ],
+                  "img_cell": [
+                    {
+                      "justify-content": "flex-start"
+                    },
+                    {
+                      "margin-top": "0px"
+                    }
+                  ],
+                  "name": [
+                    {
+                      "justify-self": "start"
+                    },
+                    {
+                      "font-size": "14px"
+                    },
+                    {
+                      "margin-top": "0px"
+                    },
+                    {
+                      "color": "var(--contrast20)"
+                    }
+                  ],
+                  "card": [
+                    {
+                      "height": "84px"
+                    },
+                    {
+                      "border-radius": "24px"
+                    },
+                    {
+                      "padding": "8px 0px 16px 20px"
+                    },
+                    {
+                      "background-color": "var(--contrast2)"
+                    }
+                  ],
+                  "grid": [
+                    {
+                      "grid-template-areas": "\"i\" \"n\""
+                    }
+                  ]
+                }
+              }
+            ],
+            "columns": 2
+          }
+        ],
+        "layout": {
+          "columns": 1
+        },
+        "path": "home",
+        "icon": "mdi:home"
+      },
+      {
+        "title": "room8",
+        "path": "room8",
+        "icon": "mdi:sofa-outline",
+        "subview": true,
+        "cards": [
+          {
+            "type": "vertical-stack",
+            "cards": [
+              {
+                "type": "custom:decluttering-card",
+                "template": "room_title",
+                "variables": [
+                  {
+                    "ent": "media_player.room8_tv"
+                  },
+                  {
+                    "vol": "media_player.room8_tv"
+                  },
+                  {
+                    "name": "room8"
+                  }
+                ]
+              },
+              {
+                "graph": "line",
+                "type": "sensor",
+                "entity": "sensor.room8temp",
+                "hours_to_show": 24,
+                "detail": 1,
+                "name": "room8",
+                "icon": "none",
+                "card_mod": {
+                  "class": "graph"
+                }
+              }
+            ]
+          },
+          {
+            "type": "custom:decluttering-card",
+            "template": "now_playing",
+            "variables": [
+              {
+                "ent": "media_player.room8_tv"
+              }
+            ]
+          }
+        ],
+        "type": "custom:vertical-layout",
+        "layout": {
+          "columns": 1
+        }
+      },
+      {
+        "path": "room7",
+        "subview": true,
+        "cards": [
+          {
+            "type": "custom:decluttering-card",
+            "template": "room_title",
+            "variables": [
+              {
+                "ent": "media_player.room7_display"
+              },
+              {
+                "vol": "sensor.room7_display_volume"
+              },
+              {
+                "name": "room7 + room"
+              }
+            ]
+          },
+          {
+            "square": false,
+            "type": "grid",
+            "cards": [
+              {
+                "type": "custom:decluttering-card",
+                "template": "light_tile",
+                "variables": [
+                  {
+                    "ent": "light.room7_lights"
+                  },
+                  {
+                    "name": "room7 Lights"
+                  },
+                  {
+                    "icon": "mdi:light-recessed"
+                  }
+                ]
+              },
+              {
+                "type": "custom:decluttering-card",
+                "template": "light_tile",
+                "variables": [
+                  {
+                    "ent": "light.room2_lights"
+                  },
+                  {
+                    "name": "room2 Lights"
+                  },
+                  {
+                    "icon": "mdi:light-recessed"
+                  }
+                ]
+              }
+            ],
+            "columns": 2
+          },
+          {
+            "type": "custom:decluttering-card",
+            "template": "light_sliders",
+            "variables": [
+              {
+                "ent": "light.room7_room_lights"
+              }
+            ]
+          },
+          {
+            "type": "custom:decluttering-card",
+            "template": "now_playing",
+            "variables": [
+              {
+                "ent": "media_player.room7_display"
+              }
+            ]
+          },
+          {
+            "type": "custom:decluttering-card",
+            "template": "media_controls",
+            "variables": [
+              {
+                "ent": "media_player.room7_display"
+              }
+            ]
+          }
+        ],
+        "title": "room7 + room",
+        "type": "custom:vertical-layout",
+        "icon": "mdi:food-outline",
+        "layout": {
+          "columns": 1
+        }
+      },
+      {
+        "icon": "mdi:bed-king-outline",
+        "path": "room9",
+        "title": "room9",
+        "cards": [
+          {
+            "type": "vertical-stack",
+            "cards": [
+              {
+                "type": "custom:decluttering-card",
+                "template": "room_title",
+                "variables": [
+                  {
+                    "ent": "media_player.room9_tv"
+                  },
+                  {
+                    "vol": "media_player.room9_tv"
+                  },
+                  {
+                    "name": "room9"
+                  }
+                ]
+              },
+              {
+                "graph": "line",
+                "type": "sensor",
+                "entity": "sensor.roomtemp",
+                "hours_to_show": 24,
+                "detail": 1,
+                "name": "room9",
+                "icon": "none",
+                "card_mod": {
+                  "class": "graph"
+                }
+              }
+            ]
+          },
+          {
+            "square": false,
+            "type": "grid",
+            "cards": [
+              {
+                "type": "custom:button-card",
+                "name": "room9 Lights",
+                "icon": "mdi:light-recessed",
+                "entity": "light.room9_light",
+                "tap_action": {
+                  "action": "toggle",
+                  "haptic": "medium"
+                },
+                "hold_action": {
+                  "action": "more-info",
+                  "haptic": "medium"
+                },
+                "custom_fields": {},
+                "styles": {
+                  "grid": [
+                    {
+                      "grid-template-areas": "\"i\" \"n\""
+                    },
+                    {
+                      "grid-template-columns": "1fr"
+                    },
+                    {
+                      "grid-template-rows": "1fr min-content"
+                    }
+                  ],
+                  "card": [
+                    {
+                      "background": "var(--contrast2)"
+                    },
+                    {
+                      "padding": "16px"
+                    },
+                    {
+                      "--mdc-ripple-press-opacity": 0
+                    },
+                    {
+                      "opacity": "[[[ return entity.state==='unavailable' ? 0.4 : 1 ]]]"
+                    },
+                    {
+                      "filter": "[[[ return entity.state==='unavailable' ? 'grayscale(1)' : 'none' ]]]"
+                    }
+                  ],
+                  "img_cell": [
+                    {
+                      "justify-self": "start"
+                    },
+                    {
+                      "width": "24px"
+                    }
+                  ],
+                  "icon": [
+                    {
+                      "width": "24px"
+                    },
+                    {
+                      "height": "24px"
+                    },
+                    {
+                      "color": "var(--contrast8)"
+                    }
+                  ],
+                  "name": [
+                    {
+                      "justify-self": "start"
+                    },
+                    {
+                      "font-size": "14px"
+                    },
+                    {
+                      "margin": "4px 0 12px 0"
+                    },
+                    {
+                      "color": "var(--contrast8)"
+                    }
+                  ]
+                },
+                "state": [
+                  {
+                    "value": "on",
+                    "styles": {
+                      "card": [
+                        {
+                          "background": "var(--yellow)"
+                        }
+                      ],
+                      "icon": [
+                        {
+                          "color": "var(--black)"
+                        }
+                      ],
+                      "name": [
+                        {
+                          "color": "var(--black)"
+                        }
+                      ]
+                    }
+                  },
+                  {
+                    "value": "off",
+                    "styles": {
+                      "icon": [
+                        {
+                          "color": "var(--contrast20)"
+                        }
+                      ],
+                      "name": [
+                        {
+                          "color": "var(--contrast20)"
+                        }
+                      ]
+                    }
+                  }
+                ]
+              }
+            ],
+            "columns": 2,
+            "visibility": [
+              {
+                "condition": "user",
+                "users": []
+              }
+            ]
+          },
+          {
+            "type": "custom:decluttering-card",
+            "template": "now_playing",
+            "variables": [
+              {
+                "ent": "media_player.room9_tv"
+              }
+            ]
+          }
+        ],
+        "subview": true,
+        "type": "custom:vertical-layout",
+        "layout": {
+          "columns": 1
+        }
+      },
+      {
+        "title": "room12",
+        "path": "room12",
+        "cards": [
+          {
+            "type": "vertical-stack",
+            "cards": [
+              {
+                "type": "custom:decluttering-card",
+                "template": "room_title",
+                "variables": [
+                  {
+                    "ent": "media_player.room12"
+                  },
+                  {
+                    "vol": "sensor.room12_speakers_volume"
+                  },
+                  {
+                    "name": "room12"
+                  }
+                ]
+              },
+              {
+                "graph": "line",
+                "type": "sensor",
+                "entity": "sensor.person1sbedtemp",
+                "hours_to_show": 24,
+                "detail": 1,
+                "name": "room12",
+                "icon": "none",
+                "card_mod": {
+                  "class": "graph"
+                }
+              }
+            ]
+          },
+          {
+            "square": false,
+            "type": "grid",
+            "cards": [
+              {
+                "type": "custom:decluttering-card",
+                "template": "light_tile",
+                "variables": [
+                  {
+                    "ent": "light.room12_lights"
+                  },
+                  {
+                    "name": "room12 Lights"
+                  },
+                  {
+                    "icon": "mdi:light-recessed"
+                  }
+                ]
+              },
+              {
+                "type": "custom:decluttering-card",
+                "template": "light_tile",
+                "variables": [
+                  {
+                    "ent": "light.shapes_114c"
+                  },
+                  {
+                    "name": "room12 Shapes"
+                  },
+                  {
+                    "icon": "mdi:hexagon-multiple-outline"
+                  }
+                ]
+              }
+            ],
+            "columns": 2
+          },
+          {
+            "type": "custom:decluttering-card",
+            "template": "light_sliders",
+            "variables": [
+              {
+                "ent": "light.room12_lights"
+              }
+            ]
+          },
+          {
+            "type": "custom:decluttering-card",
+            "template": "volume_slider",
+            "variables": [
+              {
+                "ent": "media_player.room12"
+              }
+            ]
+          },
+          {
+            "type": "custom:decluttering-card",
+            "template": "now_playing",
+            "variables": [
+              {
+                "ent": "media_player.room12"
+              }
+            ]
+          },
+          {
+            "type": "custom:decluttering-card",
+            "template": "media_controls",
+            "variables": [
+              {
+                "ent": "media_player.room12"
+              }
+            ]
+          }
+        ],
+        "subview": true,
+        "icon": "mdi:bed-double-outline",
+        "type": "custom:vertical-layout",
+        "layout": {
+          "columns": 1
+        }
+      },
+      {
+        "title": "room6",
+        "path": "room6",
+        "icon": "mdi:stairs",
+        "subview": true,
+        "cards": [
+          {
+            "type": "custom:button-card",
+            "name": "room6",
+            "custom_fields": {},
+            "styles": {
+              "grid": [
+                {
+                  "grid-template-areas": "\"n\" \"badge\""
+                }
+              ],
+              "card": [
+                {
+                  "background": "none"
+                },
+                {
+                  "padding": "16px 0"
+                },
+                {
+                  "--mdc-ripple-press-opacity": 0
+                }
+              ],
+              "name": [
+                {
+                  "font-size": "32px"
+                },
+                {
+                  "color": "var(--contrast20)"
+                }
+              ],
+              "custom_fields": {
+                "badge": [
+                  {
+                    "margin": "16px auto 0 auto"
+                  },
+                  {
+                    "--mdc-ripple-press-opacity": 0.5
+                  }
+                ]
+              }
+            }
+          },
+          {
+            "square": false,
+            "type": "grid",
+            "cards": [
+              {
+                "type": "custom:decluttering-card",
+                "template": "light_tile",
+                "variables": [
+                  {
+                    "ent": "light.room6_lights"
+                  },
+                  {
+                    "name": "room6 Lights"
+                  },
+                  {
+                    "icon": "mdi:light-recessed"
+                  }
+                ]
+              },
+              {
+                "type": "custom:button-card",
+                "name": "First Floor LED",
+                "icon": "mdi:led-on",
+                "entity": "light.first_floor_device_led",
+                "tap_action": {
+                  "action": "toggle",
+                  "haptic": "medium"
+                },
+                "hold_action": {
+                  "action": "more-info",
+                  "haptic": "medium"
+                },
+                "custom_fields": {},
+                "styles": {
+                  "grid": [
+                    {
+                      "grid-template-areas": "\"i\" \"n\""
+                    },
+                    {
+                      "grid-template-columns": "1fr"
+                    },
+                    {
+                      "grid-template-rows": "1fr min-content"
+                    }
+                  ],
+                  "card": [
+                    {
+                      "background": "var(--contrast2)"
+                    },
+                    {
+                      "padding": "16px"
+                    },
+                    {
+                      "--mdc-ripple-press-opacity": 0
+                    },
+                    {
+                      "opacity": "[[[ return entity.state==='unavailable' ? 0.4 : 1 ]]]"
+                    },
+                    {
+                      "filter": "[[[ return entity.state==='unavailable' ? 'grayscale(1)' : 'none' ]]]"
+                    }
+                  ],
+                  "img_cell": [
+                    {
+                      "justify-self": "start"
+                    },
+                    {
+                      "width": "24px"
+                    }
+                  ],
+                  "icon": [
+                    {
+                      "width": "24px"
+                    },
+                    {
+                      "height": "24px"
+                    },
+                    {
+                      "color": "var(--contrast8)"
+                    }
+                  ],
+                  "name": [
+                    {
+                      "justify-self": "start"
+                    },
+                    {
+                      "font-size": "14px"
+                    },
+                    {
+                      "margin": "4px 0 12px 0"
+                    },
+                    {
+                      "color": "var(--contrast8)"
+                    }
+                  ]
+                },
+                "state": [
+                  {
+                    "value": "on",
+                    "styles": {
+                      "card": [
+                        {
+                          "background": "var(--yellow)"
+                        }
+                      ],
+                      "icon": [
+                        {
+                          "color": "var(--black)"
+                        }
+                      ],
+                      "name": [
+                        {
+                          "color": "var(--black)"
+                        }
+                      ]
+                    }
+                  },
+                  {
+                    "value": "off",
+                    "styles": {
+                      "icon": [
+                        {
+                          "color": "var(--contrast20)"
+                        }
+                      ],
+                      "name": [
+                        {
+                          "color": "var(--contrast20)"
+                        }
+                      ]
+                    }
+                  }
+                ]
+              },
+              {
+                "type": "custom:button-card",
+                "name": "Ground Floor LED",
+                "icon": "mdi:led-on",
+                "entity": "light.ground_floor_device_led",
+                "tap_action": {
+                  "action": "toggle",
+                  "haptic": "medium"
+                },
+                "hold_action": {
+                  "action": "more-info",
+                  "haptic": "medium"
+                },
+                "custom_fields": {},
+                "styles": {
+                  "grid": [
+                    {
+                      "grid-template-areas": "\"i\" \"n\""
+                    },
+                    {
+                      "grid-template-columns": "1fr"
+                    },
+                    {
+                      "grid-template-rows": "1fr min-content"
+                    }
+                  ],
+                  "card": [
+                    {
+                      "background": "var(--contrast2)"
+                    },
+                    {
+                      "padding": "16px"
+                    },
+                    {
+                      "--mdc-ripple-press-opacity": 0
+                    },
+                    {
+                      "opacity": "[[[ return entity.state==='unavailable' ? 0.4 : 1 ]]]"
+                    },
+                    {
+                      "filter": "[[[ return entity.state==='unavailable' ? 'grayscale(1)' : 'none' ]]]"
+                    }
+                  ],
+                  "img_cell": [
+                    {
+                      "justify-self": "start"
+                    },
+                    {
+                      "width": "24px"
+                    }
+                  ],
+                  "icon": [
+                    {
+                      "width": "24px"
+                    },
+                    {
+                      "height": "24px"
+                    },
+                    {
+                      "color": "var(--contrast8)"
+                    }
+                  ],
+                  "name": [
+                    {
+                      "justify-self": "start"
+                    },
+                    {
+                      "font-size": "14px"
+                    },
+                    {
+                      "margin": "4px 0 12px 0"
+                    },
+                    {
+                      "color": "var(--contrast8)"
+                    }
+                  ]
+                },
+                "state": [
+                  {
+                    "value": "on",
+                    "styles": {
+                      "card": [
+                        {
+                          "background": "var(--yellow)"
+                        }
+                      ],
+                      "icon": [
+                        {
+                          "color": "var(--black)"
+                        }
+                      ],
+                      "name": [
+                        {
+                          "color": "var(--black)"
+                        }
+                      ]
+                    }
+                  },
+                  {
+                    "value": "off",
+                    "styles": {
+                      "icon": [
+                        {
+                          "color": "var(--contrast20)"
+                        }
+                      ],
+                      "name": [
+                        {
+                          "color": "var(--contrast20)"
+                        }
+                      ]
+                    }
+                  }
+                ]
+              }
+            ],
+            "columns": 2
+          },
+          {
+            "type": "custom:decluttering-card",
+            "template": "light_sliders",
+            "variables": [
+              {
+                "ent": "light.room6_lights"
+              }
+            ]
+          }
+        ],
+        "type": "custom:vertical-layout",
+        "layout": {
+          "columns": 1
+        }
+      },
+      {
+        "title": "room10",
+        "path": "room10",
+        "icon": "mdi:bed-double-outline",
+        "subview": true,
+        "cards": [
+          {
+            "type": "vertical-stack",
+            "cards": [
+              {
+                "type": "custom:decluttering-card",
+                "template": "room_title",
+                "variables": [
+                  {
+                    "ent": "media_player.room10_display"
+                  },
+                  {
+                    "vol": "sensor.room10_volume"
+                  },
+                  {
+                    "name": "room10"
+                  }
+                ]
+              },
+              {
+                "graph": "line",
+                "type": "sensor",
+                "entity": "sensor.person2sbedtemp",
+                "hours_to_show": 24,
+                "detail": 1,
+                "name": "room10",
+                "icon": "none",
+                "card_mod": {
+                  "class": "graph"
+                }
+              }
+            ]
+          },
+          {
+            "square": false,
+            "type": "grid",
+            "cards": [
+              {
+                "type": "custom:decluttering-card",
+                "template": "light_tile",
+                "variables": [
+                  {
+                    "ent": "light.room10_lights"
+                  },
+                  {
+                    "name": "room10 Lights"
+                  },
+                  {
+                    "icon": "mdi:light-recessed"
+                  }
+                ]
+              },
+              {
+                "type": "custom:decluttering-card",
+                "template": "light_tile",
+                "variables": [
+                  {
+                    "ent": "light.h6022"
+                  },
+                  {
+                    "name": "person2's Lamp"
+                  },
+                  {
+                    "icon": "mdi:lamp"
+                  }
+                ]
+              }
+            ],
+            "columns": 2
+          },
+          {
+            "type": "custom:decluttering-card",
+            "template": "light_sliders",
+            "variables": [
+              {
+                "ent": "light.room10_lights"
+              }
+            ]
+          },
+          {
+            "type": "custom:decluttering-card",
+            "template": "volume_slider",
+            "variables": [
+              {
+                "ent": "media_player.room10_display"
+              }
+            ]
+          },
+          {
+            "type": "custom:decluttering-card",
+            "template": "now_playing",
+            "variables": [
+              {
+                "ent": "media_player.room10_display"
+              }
+            ]
+          },
+          {
+            "type": "custom:decluttering-card",
+            "template": "media_controls",
+            "variables": [
+              {
+                "ent": "media_player.room10_display"
+              }
+            ]
+          }
+        ],
+        "type": "custom:vertical-layout",
+        "layout": {
+          "columns": 1
+        }
+      },
+      {
+        "title": "room5",
+        "path": "room5",
+        "icon": "mdi:projector",
+        "subview": true,
+        "cards": [
+          {
+            "type": "vertical-stack",
+            "cards": [
+              {
+                "type": "custom:button-card",
+                "name": "room5",
+                "custom_fields": {},
+                "styles": {
+                  "grid": [
+                    {
+                      "grid-template-areas": "\"n\" \"badge\""
+                    }
+                  ],
+                  "card": [
+                    {
+                      "background": "none"
+                    },
+                    {
+                      "padding": "16px 0"
+                    },
+                    {
+                      "--mdc-ripple-press-opacity": 0
+                    }
+                  ],
+                  "name": [
+                    {
+                      "font-size": "32px"
+                    },
+                    {
+                      "color": "var(--contrast20)"
+                    }
+                  ],
+                  "custom_fields": {
+                    "badge": [
+                      {
+                        "margin": "16px auto 0 auto"
+                      },
+                      {
+                        "--mdc-ripple-press-opacity": 0.5
+                      }
+                    ]
+                  }
+                }
+              },
+              {
+                "graph": "line",
+                "type": "sensor",
+                "entity": "sensor.room5_temp",
+                "hours_to_show": 24,
+                "detail": 1,
+                "name": "room5",
+                "icon": "none",
+                "card_mod": {
+                  "class": "graph"
+                }
+              }
+            ]
+          }
+        ],
+        "type": "custom:vertical-layout",
+        "layout": {
+          "columns": 1
+        }
+      },
+      {
+        "title": "room3",
+        "path": "room3",
+        "icon": "mdi:sofa-outline",
+        "subview": true,
+        "cards": [
+          {
+            "type": "vertical-stack",
+            "cards": [
+              {
+                "type": "custom:button-card",
+                "name": "room3",
+                "custom_fields": {},
+                "styles": {
+                  "grid": [
+                    {
+                      "grid-template-areas": "\"n\" \"badge\""
+                    }
+                  ],
+                  "card": [
+                    {
+                      "background": "none"
+                    },
+                    {
+                      "padding": "16px 0"
+                    },
+                    {
+                      "--mdc-ripple-press-opacity": 0
+                    }
+                  ],
+                  "name": [
+                    {
+                      "font-size": "32px"
+                    },
+                    {
+                      "color": "var(--contrast20)"
+                    }
+                  ],
+                  "custom_fields": {
+                    "badge": [
+                      {
+                        "margin": "16px auto 0 auto"
+                      },
+                      {
+                        "--mdc-ripple-press-opacity": 0.5
+                      }
+                    ]
+                  }
+                }
+              },
+              {
+                "graph": "line",
+                "type": "sensor",
+                "entity": "sensor.room3_temp",
+                "hours_to_show": 24,
+                "detail": 1,
+                "name": "room3",
+                "icon": "none",
+                "card_mod": {
+                  "class": "graph"
+                }
+              }
+            ]
+          }
+        ],
+        "type": "custom:vertical-layout",
+        "layout": {
+          "columns": 1
+        }
+      },
+      {
+        "title": "room4",
+        "path": "room4",
+        "icon": "mdi:flower",
+        "subview": true,
+        "cards": [
+          {
+            "type": "vertical-stack",
+            "cards": [
+              {
+                "type": "custom:button-card",
+                "name": "room4",
+                "custom_fields": {},
+                "styles": {
+                  "grid": [
+                    {
+                      "grid-template-areas": "\"n\" \"badge\""
+                    }
+                  ],
+                  "card": [
+                    {
+                      "background": "none"
+                    },
+                    {
+                      "padding": "16px 0"
+                    },
+                    {
+                      "--mdc-ripple-press-opacity": 0
+                    }
+                  ],
+                  "name": [
+                    {
+                      "font-size": "32px"
+                    },
+                    {
+                      "color": "var(--contrast20)"
+                    }
+                  ],
+                  "custom_fields": {
+                    "badge": [
+                      {
+                        "margin": "16px auto 0 auto"
+                      },
+                      {
+                        "--mdc-ripple-press-opacity": 0.5
+                      }
+                    ]
+                  }
+                }
+              },
+              {
+                "graph": "line",
+                "type": "sensor",
+                "entity": "sensor.outdoor_temp",
+                "hours_to_show": 24,
+                "detail": 1,
+                "name": "room4",
+                "icon": "none",
+                "card_mod": {
+                  "class": "graph"
+                }
+              }
+            ]
+          },
+          {
+            "type": "picture-glance",
+            "title": "room",
+            "camera_image": "camera.camera1",
+            "camera_view": "live",
+            "entities": [
+              {
+                "entity": "switch.room_motion_detection"
+              },
+              {
+                "entity": "switch.room_in_home_chime"
+              }
+            ]
+          },
+          {
+            "type": "picture-entity",
+            "entity": "camera.camera2",
+            "name": "room7 camera",
+            "camera_view": "auto",
+            "show_state": false
+          }
+        ],
+        "type": "custom:vertical-layout",
+        "layout": {
+          "columns": 1
+        }
+      },
+      {
+        "path": "speakers",
+        "subview": true,
+        "cards": [
+          {
+            "type": "custom:button-card",
+            "name": "Media",
+            "styles": {
+              "card": [
+                {
+                  "background": "none"
+                },
+                {
+                  "padding": "16px 0"
+                },
+                {
+                  "--mdc-ripple-press-opacity": 0
+                }
+              ],
+              "name": [
+                {
+                  "font-size": "32px"
+                },
+                {
+                  "color": "var(--contrast20)"
+                }
+              ]
+            }
+          },
+          {
+            "type": "grid",
+            "columns": 2,
+            "square": false,
+            "cards": [
+              {
+                "type": "custom:decluttering-card",
+                "template": "media_tile",
+                "variables": [
+                  {
+                    "ent": "media_player.room8_tv"
+                  },
+                  {
+                    "name": "room8 TV"
+                  },
+                  {
+                    "icon": "mdi:television"
+                  },
+                  {
+                    "nav": "/lovelace/room8"
+                  }
+                ]
+              },
+              {
+                "type": "custom:decluttering-card",
+                "template": "media_tile",
+                "variables": [
+                  {
+                    "ent": "media_player.room7_display"
+                  },
+                  {
+                    "name": "room7 Display"
+                  },
+                  {
+                    "icon": "mdi:monitor-speaker"
+                  },
+                  {
+                    "nav": "/lovelace/room7"
+                  }
+                ]
+              },
+              {
+                "type": "custom:decluttering-card",
+                "template": "media_tile",
+                "variables": [
+                  {
+                    "ent": "media_player.room9_tv"
+                  },
+                  {
+                    "name": "room9 TV"
+                  },
+                  {
+                    "icon": "mdi:television"
+                  },
+                  {
+                    "nav": "/lovelace/room9"
+                  }
+                ]
+              },
+              {
+                "type": "custom:decluttering-card",
+                "template": "media_tile",
+                "variables": [
+                  {
+                    "ent": "media_player.room9_clock"
+                  },
+                  {
+                    "name": "room9 Clock"
+                  },
+                  {
+                    "icon": "mdi:alarm"
+                  },
+                  {
+                    "nav": "/lovelace/room9"
+                  }
+                ]
+              },
+              {
+                "type": "custom:decluttering-card",
+                "template": "media_tile",
+                "variables": [
+                  {
+                    "ent": "media_player.room12"
+                  },
+                  {
+                    "name": "room12"
+                  },
+                  {
+                    "icon": "mdi:speaker"
+                  },
+                  {
+                    "nav": "/lovelace/room12"
+                  }
+                ]
+              },
+              {
+                "type": "custom:decluttering-card",
+                "template": "media_tile",
+                "variables": [
+                  {
+                    "ent": "media_player.room10_display"
+                  },
+                  {
+                    "name": "room10 Display"
+                  },
+                  {
+                    "icon": "mdi:monitor-speaker"
+                  },
+                  {
+                    "nav": "/lovelace/room10"
+                  }
+                ]
+              }
+            ]
+          }
+        ],
+        "title": "Media",
+        "icon": "mdi:speaker-multiple",
+        "type": "custom:vertical-layout",
+        "layout": {
+          "columns": 1
+        }
+      },
+      {
+        "path": "network",
+        "subview": true,
+        "cards": [
+          {
+            "type": "custom:button-card",
+            "name": "Network",
+            "styles": {
+              "card": [
+                {
+                  "background": "none"
+                },
+                {
+                  "padding": "16px 0"
+                },
+                {
+                  "--mdc-ripple-press-opacity": 0
+                }
+              ],
+              "name": [
+                {
+                  "font-size": "32px"
+                },
+                {
+                  "color": "var(--contrast20)"
+                }
+              ]
+            }
+          },
+          {
+            "type": "custom:decluttering-card",
+            "template": "section_title",
+            "variables": [
+              {
+                "text": "Internet · live from router"
+              }
+            ]
+          },
+          {
+            "type": "grid",
+            "columns": 3,
+            "square": false,
+            "cards": [
+              {
+                "type": "custom:decluttering-card",
+                "template": "stat_tile",
+                "variables": [
+                  {
+                    "ent": "sensor.router_wan_download"
+                  },
+                  {
+                    "label": "Download"
+                  },
+                  {
+                    "icon": "mdi:download"
+                  },
+                  {
+                    "unit": "Mbit/s"
+                  },
+                  {
+                    "dec": 1
+                  }
+                ]
+              },
+              {
+                "type": "custom:decluttering-card",
+                "template": "stat_tile",
+                "variables": [
+                  {
+                    "ent": "sensor.router_wan_upload"
+                  },
+                  {
+                    "label": "Upload"
+                  },
+                  {
+                    "icon": "mdi:upload"
+                  },
+                  {
+                    "unit": "Mbit/s"
+                  },
+                  {
+                    "dec": 1
+                  }
+                ]
+              },
+              {
+                "type": "custom:decluttering-card",
+                "template": "stat_tile",
+                "variables": [
+                  {
+                    "ent": "sensor.router_wan_latency"
+                  },
+                  {
+                    "label": "Latency"
+                  },
+                  {
+                    "icon": "mdi:timer-outline"
+                  },
+                  {
+                    "unit": "ms"
+                  },
+                  {
+                    "dec": 0
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "type": "history-graph",
+            "hours_to_show": 6,
+            "entities": [
+              {
+                "entity": "sensor.router_wan_download",
+                "name": "Download"
+              },
+              {
+                "entity": "sensor.router_wan_upload",
+                "name": "Upload"
+              }
+            ]
+          },
+          {
+            "type": "custom:decluttering-card",
+            "template": "section_title",
+            "variables": [
+              {
+                "text": "Router"
+              }
+            ]
+          },
+          {
+            "type": "grid",
+            "columns": 2,
+            "square": false,
+            "cards": [
+              {
+                "type": "custom:decluttering-card",
+                "template": "stat_tile",
+                "variables": [
+                  {
+                    "ent": "sensor.router_cpu"
+                  },
+                  {
+                    "label": "CPU"
+                  },
+                  {
+                    "icon": "mdi:cpu-64-bit"
+                  },
+                  {
+                    "unit": "%"
+                  },
+                  {
+                    "dec": 0
+                  }
+                ]
+              },
+              {
+                "type": "custom:decluttering-card",
+                "template": "stat_tile",
+                "variables": [
+                  {
+                    "ent": "sensor.router_memory_used"
+                  },
+                  {
+                    "label": "Memory"
+                  },
+                  {
+                    "icon": "mdi:memory"
+                  },
+                  {
+                    "unit": "%"
+                  },
+                  {
+                    "dec": 0
+                  }
+                ]
+              },
+              {
+                "type": "custom:decluttering-card",
+                "template": "stat_tile",
+                "variables": [
+                  {
+                    "ent": "sensor.router_temperature"
+                  },
+                  {
+                    "label": "Temperature"
+                  },
+                  {
+                    "icon": "mdi:thermometer"
+                  },
+                  {
+                    "unit": "°C"
+                  },
+                  {
+                    "dec": 0
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "type": "custom:decluttering-card",
+            "template": "section_title",
+            "variables": [
+              {
+                "text": "Wi-Fi"
+              }
+            ]
+          },
+          {
+            "type": "custom:decluttering-card",
+            "template": "ap_tile",
+            "variables": [
+              {
+                "name": "Ground Floor device"
+              },
+              {
+                "state": "sensor.device_state_2"
+              },
+              {
+                "clients": "sensor.ground_floor_device_clients"
+              },
+              {
+                "cpu": "sensor.device_cpu_utilization_2"
+              },
+              {
+                "mem": "sensor.device_memory_utilization_2"
+              },
+              {
+                "up": "sensor.device_uptime_2"
+              },
+              {
+                "upd": "update.device_2"
+              }
+            ]
+          },
+          {
+            "type": "custom:decluttering-card",
+            "template": "ap_tile",
+            "variables": [
+              {
+                "name": "First Floor device"
+              },
+              {
+                "state": "sensor.device_state"
+              },
+              {
+                "clients": "sensor.first_floor_device_clients"
+              },
+              {
+                "cpu": "sensor.device_cpu_utilization"
+              },
+              {
+                "mem": "sensor.device_memory_utilization"
+              },
+              {
+                "up": "sensor.device_uptime"
+              },
+              {
+                "upd": "update.device"
+              }
+            ]
+          },
+          {
+            "type": "custom:decluttering-card",
+            "template": "section_title",
+            "variables": [
+              {
+                "text": "Tailscale"
+              }
+            ]
+          },
+          {
+            "type": "custom:decluttering-card",
+            "template": "tailscale_summary"
+          },
+          {
+            "type": "custom:decluttering-card",
+            "template": "tailscale_devices"
+          }
+        ],
+        "title": "Network",
+        "icon": "mdi:speaker-multiple",
+        "type": "custom:vertical-layout",
+        "layout": {
+          "columns": 1
+        }
+      },
+      {
+        "path": "cctv",
+        "cards": [
+          {
+            "type": "custom:button-card",
+            "name": "Security",
+            "styles": {
+              "card": [
+                {
+                  "background": "none"
+                },
+                {
+                  "padding": "16px 0"
+                },
+                {
+                  "--mdc-ripple-press-opacity": 0
+                }
+              ],
+              "name": [
+                {
+                  "font-size": "32px"
+                },
+                {
+                  "color": "var(--contrast20)"
+                }
+              ]
+            }
+          },
+          {
+            "type": "picture-glance",
+            "title": "room",
+            "camera_image": "camera.camera1",
+            "camera_view": "live",
+            "entities": [
+              {
+                "entity": "switch.room_motion_detection"
+              },
+              {
+                "entity": "switch.room_in_home_chime"
+              }
+            ]
+          },
+          {
+            "type": "picture-entity",
+            "entity": "camera.camera2",
+            "name": "room7 camera",
+            "camera_view": "auto",
+            "show_state": false
+          }
+        ],
+        "subview": true,
+        "title": "Security",
+        "icon": "mdi:security",
+        "type": "custom:vertical-layout",
+        "layout": {
+          "columns": 1
+        }
+      },
+      {
+        "path": "heating",
+        "cards": [
+          {
+            "type": "custom:button-card",
+            "name": "Heating",
+            "styles": {
+              "card": [
+                {
+                  "background": "none"
+                },
+                {
+                  "padding": "16px 0"
+                },
+                {
+                  "--mdc-ripple-press-opacity": 0
+                }
+              ],
+              "name": [
+                {
+                  "font-size": "32px"
+                },
+                {
+                  "color": "var(--contrast20)"
+                }
+              ]
+            }
+          },
+          {
+            "type": "grid",
+            "columns": 3,
+            "square": false,
+            "cards": [
+              {
+                "type": "custom:decluttering-card",
+                "template": "mode_btn",
+                "variables": [
+                  {
+                    "ent": "switch.wiser_away_mode"
+                  },
+                  {
+                    "on": "mdi:airplane"
+                  },
+                  {
+                    "off": "mdi:airplane-off"
+                  },
+                  {
+                    "name": "Away"
+                  }
+                ]
+              },
+              {
+                "type": "custom:decluttering-card",
+                "template": "mode_btn",
+                "variables": [
+                  {
+                    "ent": "switch.wiser_eco_mode"
+                  },
+                  {
+                    "on": "mdi:leaf"
+                  },
+                  {
+                    "off": "mdi:leaf-off"
+                  },
+                  {
+                    "name": "Eco"
+                  }
+                ]
+              },
+              {
+                "type": "custom:decluttering-card",
+                "template": "mode_btn",
+                "variables": [
+                  {
+                    "ent": "switch.wiser_comfort_mode"
+                  },
+                  {
+                    "on": "mdi:sofa"
+                  },
+                  {
+                    "off": "mdi:sofa-outline"
+                  },
+                  {
+                    "name": "Comfort"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "type": "grid",
+            "columns": 2,
+            "square": false,
+            "cards": [
+              {
+                "type": "custom:decluttering-card",
+                "template": "heat_tile",
+                "variables": [
+                  {
+                    "ent": "climate.wiser_room8"
+                  },
+                  {
+                    "name": "room8"
+                  }
+                ]
+              },
+              {
+                "type": "custom:decluttering-card",
+                "template": "heat_tile",
+                "variables": [
+                  {
+                    "ent": "climate.wiser_room7_room"
+                  },
+                  {
+                    "name": "room7 + room"
+                  }
+                ]
+              },
+              {
+                "type": "custom:decluttering-card",
+                "template": "heat_tile",
+                "variables": [
+                  {
+                    "ent": "climate.wiser_room3"
+                  },
+                  {
+                    "name": "room3"
+                  }
+                ]
+              },
+              {
+                "type": "custom:decluttering-card",
+                "template": "heat_tile",
+                "variables": [
+                  {
+                    "ent": "climate.wiser_room9"
+                  },
+                  {
+                    "name": "room9"
+                  }
+                ]
+              },
+              {
+                "type": "custom:decluttering-card",
+                "template": "heat_tile",
+                "variables": [
+                  {
+                    "ent": "climate.wiser_room12"
+                  },
+                  {
+                    "name": "room12"
+                  }
+                ]
+              },
+              {
+                "type": "custom:decluttering-card",
+                "template": "heat_tile",
+                "variables": [
+                  {
+                    "ent": "climate.wiser_room10"
+                  },
+                  {
+                    "name": "room10"
+                  }
+                ]
+              },
+              {
+                "type": "custom:decluttering-card",
+                "template": "heat_tile",
+                "variables": [
+                  {
+                    "ent": "climate.wiser_room5"
+                  },
+                  {
+                    "name": "room5"
+                  }
+                ]
+              }
+            ]
+          }
+        ],
+        "subview": true,
+        "title": "Heating",
+        "icon": "mdi:thermometer",
+        "type": "custom:vertical-layout",
+        "layout": {
+          "columns": 1
+        }
+      },
+      {
+        "path": "printer",
+        "subview": true,
+        "cards": [
+          {
+            "type": "custom:button-card",
+            "name": "3D Printer",
+            "styles": {
+              "card": [
+                {
+                  "background": "none"
+                },
+                {
+                  "padding": "16px 0"
+                },
+                {
+                  "--mdc-ripple-press-opacity": 0
+                }
+              ],
+              "name": [
+                {
+                  "font-size": "32px"
+                },
+                {
+                  "color": "var(--contrast20)"
+                }
+              ]
+            }
+          },
+          {
+            "type": "custom:decluttering-card",
+            "template": "bambu_status",
+            "variables": [
+              {
+                "printer": "serial"
+              }
+            ]
+          },
+          {
+            "type": "custom:decluttering-card",
+            "template": "printer_controls",
+            "variables": [
+              {
+                "p": "device"
+              }
+            ]
+          },
+          {
+            "type": "custom:decluttering-card",
+            "template": "printer_ams",
+            "variables": [
+              {
+                "p": "device"
+              }
+            ]
+          }
+        ],
+        "title": "3D Printer",
+        "icon": "mdi:printer-3d",
+        "type": "custom:vertical-layout",
+        "layout": {
+          "columns": 1
+        }
+      },
+      {
+        "path": "room8-media",
+        "cards": [
+          {
+            "type": "custom:button-card",
+            "name": "room8",
+            "styles": {
+              "card": [
+                {
+                  "background": "none"
+                },
+                {
+                  "padding": "16px 0"
+                },
+                {
+                  "--mdc-ripple-press-opacity": 0
+                }
+              ],
+              "name": [
+                {
+                  "font-size": "32px"
+                },
+                {
+                  "color": "var(--contrast20)"
+                }
+              ]
+            }
+          },
+          {
+            "type": "custom:decluttering-card",
+            "template": "now_playing",
+            "variables": [
+              {
+                "ent": "media_player.room8_tv"
+              }
+            ]
+          }
+        ],
+        "subview": true,
+        "title": "room8 - Media",
+        "type": "custom:vertical-layout",
+        "layout": {
+          "columns": 1
+        }
+      },
+      {
+        "path": "room9-media",
+        "cards": [
+          {
+            "type": "custom:button-card",
+            "name": "room9",
+            "styles": {
+              "card": [
+                {
+                  "background": "none"
+                },
+                {
+                  "padding": "16px 0"
+                },
+                {
+                  "--mdc-ripple-press-opacity": 0
+                }
+              ],
+              "name": [
+                {
+                  "font-size": "32px"
+                },
+                {
+                  "color": "var(--contrast20)"
+                }
+              ]
+            }
+          },
+          {
+            "type": "custom:decluttering-card",
+            "template": "now_playing",
+            "variables": [
+              {
+                "ent": "media_player.device"
+              }
+            ]
+          }
+        ],
+        "subview": true,
+        "title": "room9 - Media",
+        "type": "custom:vertical-layout",
+        "layout": {
+          "columns": 1
+        }
+      },
+      {
+        "path": "people",
+        "icon": "mdi:account",
+        "subview": true,
+        "badges": [],
+        "cards": [
+          {
+            "type": "vertical-stack",
+            "cards": [
+              {
+                "type": "custom:button-card",
+                "name": "People",
+                "custom_fields": {
+                  "badge": {
+                    "card": {
+                      "type": "custom:button-card",
+                      "name": "Away Mode",
+                      "label": "[[[return (states[\"input_boolean.away_mode\"]?.state ) ]]]",
+                      "show_label": true,
+                      "show_icon": false,
+                      "entity": "input_boolean.away_mode",
+                      "tap_action": {
+                        "action": "more-info",
+                        "haptic": "medium"
+                      },
+                      "styles": {
+                        "grid": [
+                          {
+                            "grid-template-areas": "\"n gutter l\""
+                          },
+                          {
+                            "grid-template-columns": "min-content 5px min-content"
+                          },
+                          {
+                            "grid-template-rows": "min-content"
+                          }
+                        ],
+                        "card": [
+                          {
+                            "padding": "6px 10px"
+                          },
+                          {
+                            "font-size": "12px"
+                          },
+                          {
+                            "line-height": "18px"
+                          },
+                          {
+                            "font-weight": 500
+                          },
+                          {
+                            "background": "var(--contrast20)"
+                          }
+                        ],
+                        "name": [
+                          {
+                            "color": "var(--contrast1)"
+                          }
+                        ],
+                        "label": [
+                          {
+                            "color": "var(--contrast12)"
+                          }
+                        ]
+                      }
+                    }
+                  }
+                },
+                "styles": {
+                  "grid": [
+                    {
+                      "grid-template-areas": "\"n\" \"badge\""
+                    }
+                  ],
+                  "card": [
+                    {
+                      "background": "none"
+                    },
+                    {
+                      "padding": "16px 0"
+                    },
+                    {
+                      "--mdc-ripple-press-opacity": 0
+                    }
+                  ],
+                  "name": [
+                    {
+                      "font-size": "32px"
+                    },
+                    {
+                      "color": "var(--contrast20)"
+                    }
+                  ],
+                  "custom_fields": {
+                    "badge": [
+                      {
+                        "margin": "16px auto 0 auto"
+                      },
+                      {
+                        "--mdc-ripple-press-opacity": 0.5
+                      }
+                    ]
+                  }
+                }
+              },
+              {
+                "type": "custom:swipe-card",
+                "card_width": "calc(100% - 22px)",
+                "parameters": {
+                  "centeredSlides": true,
+                  "slidesPerView": "auto",
+                  "spaceBetween": 8,
+                  "initialSlide": 0
+                },
+                "cards": [
+                  {
+                    "type": "sensor",
+                    "entity": "sensor.device_battery_level",
+                    "hours_to_show": 24,
+                    "detail": 1,
+                    "graph": "line",
+                    "name": "person3",
+                    "icon": "none",
+                    "card_mod": {
+                      "class": "graph"
+                    }
+                  },
+                  {
+                    "type": "sensor",
+                    "entity": "sensor.device_battery_level",
+                    "hours_to_show": 24,
+                    "detail": 1,
+                    "graph": "line",
+                    "name": "person4",
+                    "icon": "none",
+                    "card_mod": {
+                      "class": "graph"
+                    }
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "square": true,
+            "type": "grid",
+            "cards": [
+              {
+                "type": "custom:mushroom-person-card",
+                "entity": "person.person3",
+                "layout": "vertical"
+              },
+              {
+                "type": "custom:mushroom-person-card",
+                "entity": "person.person4",
+                "layout": "vertical"
+              },
+              {
+                "type": "custom:mushroom-person-card",
+                "entity": "person.person1",
+                "layout": "vertical"
+              },
+              {
+                "type": "custom:mushroom-person-card",
+                "entity": "person.person2",
+                "layout": "vertical"
+              },
+              {
+                "type": "custom:mushroom-entity-card",
+                "entity": "button.device_item_play_sound",
+                "layout": "vertical"
+              },
+              {
+                "type": "custom:mushroom-entity-card",
+                "entity": "button.device_item_play_sound",
+                "layout": "vertical"
+              },
+              {
+                "type": "custom:mushroom-entity-card",
+                "entity": "button.device_play_sound",
+                "layout": "vertical"
+              },
+              {
+                "type": "custom:mushroom-entity-card",
+                "entity": "button.person1_s_item_play_sound",
+                "layout": "vertical"
+              }
+            ],
+            "columns": 4
+          },
+          {
+            "type": "map",
+            "entities": [
+              {
+                "entity": "person.person4"
+              },
+              {
+                "entity": "person.person3"
+              },
+              {
+                "entity": "person.person1"
+              },
+              {
+                "entity": "person.person2"
+              }
+            ],
+            "theme_mode": "auto",
+            "title": "Peoples"
+          },
+          {
+            "type": "map",
+            "entities": [
+              {
+                "entity": "device_tracker.device_tracker3"
+              },
+              {
+                "entity": "device_tracker.device_tracker4"
+              },
+              {
+                "entity": "device_tracker.device_tracker5"
+              }
+            ],
+            "theme_mode": "auto",
+            "geo_location_sources": [],
+            "title": "Keys"
+          }
+        ],
+        "type": "custom:vertical-layout",
+        "layout": {
+          "columns": 1
+        }
+      }
+    ],
+    "decluttering_templates": {
+      "home_room_tile": {
+        "default": [
+          {
+            "room_name": ""
+          },
+          {
+            "media_entity": ""
+          },
+          {
+            "climate_entity": ""
+          },
+          {
+            "temp_sensor": ""
+          },
+          {
+            "room_icon": ""
+          },
+          {
+            "nav_path": ""
+          },
+          {
+            "tv_nav_path": ""
+          },
+          {
+            "card_bg": ""
+          },
+          {
+            "card_bg_on": ""
+          },
+          {
+            "text_color": ""
+          },
+          {
+            "button_bg": ""
+          },
+          {
+            "icon_color": ""
+          }
+        ],
+        "card": {
+          "type": "custom:button-card",
+          "variables": {
+            "room_name": "[[room_name]]",
+            "media_entity": "[[media_entity]]",
+            "climate_entity": "[[climate_entity]]",
+            "temp_sensor": "[[temp_sensor]]",
+            "room_icon": "[[room_icon]]",
+            "nav_path": "[[nav_path]]",
+            "tv_nav_path": "[[tv_nav_path]]",
+            "card_bg": "[[card_bg]]",
+            "card_bg_on": "[[card_bg_on]]",
+            "text_color": "[[text_color]]",
+            "button_bg": "[[button_bg]]",
+            "icon_color": "[[icon_color]]"
+          },
+          "name": "[[[ return variables.room_name ]]]",
+          "icon": "[[[ return variables.room_icon ]]]",
+          "tap_action": {
+            "action": "navigate",
+            "navigation_path": "[[[ return variables.nav_path ]]]"
+          },
+          "styles": {
+            "grid": [
+              {
+                "grid-template-areas": "\"i temp\" \"n hum\" \"buttons buttons\""
+              },
+              {
+                "grid-template-columns": "1fr 1fr"
+              },
+              {
+                "grid-template-rows": "1fr min-content min-content auto"
+              }
+            ],
+            "icon": [
+              {
+                "width": "24px"
+              },
+              {
+                "color": "[[[ return variables.text_color ]]]"
+              }
+            ],
+            "img_cell": [
+              {
+                "justify-content": "flex-start"
+              },
+              {
+                "margin-top": "0px"
+              }
+            ],
+            "name": [
+              {
+                "justify-self": "start"
+              },
+              {
+                "font-size": "14px"
+              },
+              {
+                "margin-top": "0px"
+              },
+              {
+                "color": "[[[ return variables.text_color ]]]"
+              }
+            ],
+            "card": [
+              {
+                "height": "130px"
+              },
+              {
+                "border-radius": "24px"
+              },
+              {
+                "padding": "8px 16px 19px 20px"
+              },
+              {
+                "background-color": "[[[ return variables.card_bg ]]]"
+              },
+              {
+                "--mdc-ripple-press-opacity": 0
+              }
+            ],
+            "custom_fields": {
+              "temp": [
+                {
+                  "align-self": "start"
+                },
+                {
+                  "justify-self": "end"
+                },
+                {
+                  "font-size": "13px"
+                },
+                {
+                  "font-weight": 500
+                },
+                {
+                  "margin": "4px 0 0px 0"
+                },
+                {
+                  "color": "[[[ return variables.text_color ]]]"
+                }
+              ],
+              "buttons": [
+                {
+                  "grid-area": "buttons"
+                },
+                {
+                  "display": "flex"
+                },
+                {
+                  "justify-content": "space-around"
+                },
+                {
+                  "align-items": "center"
+                },
+                {
+                  "margin-top": "8px"
+                }
+              ]
+            }
+          },
+          "custom_fields": {
+            "temp": "[[[ return `<ha-icon icon=\"${/boost/i.test((states[variables.climate_entity])?.attributes?.preset_mode||'') ? 'mdi:fire' : (((states[variables.climate_entity])?.attributes?.hvac_action ? (states[variables.climate_entity])?.attributes.hvac_action==='heating' : ((states[variables.climate_entity])?.attributes?.temperature>(states[variables.climate_entity])?.attributes?.current_temperature)) ? 'mdi:thermometer-chevron-up' : 'mdi:thermometer')}\" style=\"width: 18px; height: 18px; color: ${variables.text_color};\"></ha-icon><span>${(isNaN(parseFloat(states[variables.temp_sensor]?.state)) ? '--' : parseFloat(states[variables.temp_sensor].state).toFixed(0))}°C</span>` ]]]\n",
+            "buttons": {
+              "card": {
+                "type": "horizontal-stack",
+                "cards": [
+                  {
+                    "type": "custom:button-card",
+                    "icon": "mdi:power",
+                    "size": "50%",
+                    "styles": {
+                      "card": [
+                        {
+                          "height": "40px"
+                        },
+                        {
+                          "width": "40px"
+                        },
+                        {
+                          "background": "[[[ return variables.button_bg ]]]"
+                        },
+                        {
+                          "border-radius": "8px"
+                        },
+                        {
+                          "display": "flex"
+                        },
+                        {
+                          "align-items": "center"
+                        },
+                        {
+                          "justify-content": "center"
+                        }
+                      ],
+                      "icon": [
+                        {
+                          "color": "[[[ return variables.icon_color ]]]"
+                        }
+                      ]
+                    },
+                    "tap_action": {
+                      "action": "call-service",
+                      "service": "media_player.media_play_pause",
+                      "service_data": {
+                        "entity_id": "[[[ return variables.media_entity ]]]"
+                      }
+                    }
+                  },
+                  {
+                    "type": "custom:button-card",
+                    "icon": "mdi:remote-tv",
+                    "size": "50%",
+                    "styles": {
+                      "card": [
+                        {
+                          "height": "40px"
+                        },
+                        {
+                          "width": "40px"
+                        },
+                        {
+                          "background": "[[[ return variables.button_bg ]]]"
+                        },
+                        {
+                          "border-radius": "8px"
+                        },
+                        {
+                          "display": "flex"
+                        },
+                        {
+                          "align-items": "center"
+                        },
+                        {
+                          "justify-content": "center"
+                        }
+                      ],
+                      "icon": [
+                        {
+                          "color": "[[[ return variables.icon_color ]]]"
+                        }
+                      ]
+                    },
+                    "tap_action": {
+                      "action": "navigate",
+                      "navigation_path": "[[[ return variables.tv_nav_path ]]]"
+                    }
+                  },
+                  {
+                    "type": "custom:button-card",
+                    "icon": "[[[ return /boost/i.test(states[variables.climate_entity]?.attributes?.preset_mode||'') ? 'mdi:fire' : 'mdi:radiator' ]]]",
+                    "size": "50%",
+                    "styles": {
+                      "card": [
+                        {
+                          "height": "40px"
+                        },
+                        {
+                          "width": "40px"
+                        },
+                        {
+                          "background": "[[[ return variables.button_bg ]]]"
+                        },
+                        {
+                          "border-radius": "8px"
+                        },
+                        {
+                          "display": "flex"
+                        },
+                        {
+                          "align-items": "center"
+                        },
+                        {
+                          "justify-content": "center"
+                        }
+                      ],
+                      "icon": [
+                        {
+                          "color": "[[[ return variables.icon_color ]]]"
+                        }
+                      ]
+                    },
+                    "tap_action": {
+                      "action": "call-service",
+                      "service": "climate.set_preset_mode",
+                      "service_data": {
+                        "entity_id": "[[[ return variables.climate_entity ]]]",
+                        "preset_mode": "boost_30m"
+                      }
+                    }
+                  }
+                ]
+              }
+            }
+          },
+          "state": []
+        }
+      },
+      "home_room_tile_light": {
+        "default": [
+          {
+            "room_name": ""
+          },
+          {
+            "media_entity": ""
+          },
+          {
+            "climate_entity": ""
+          },
+          {
+            "temp_sensor": ""
+          },
+          {
+            "room_icon": ""
+          },
+          {
+            "nav_path": ""
+          },
+          {
+            "light_entity": ""
+          },
+          {
+            "card_bg": ""
+          },
+          {
+            "card_bg_on": ""
+          },
+          {
+            "text_color": ""
+          },
+          {
+            "button_bg": ""
+          },
+          {
+            "icon_color": ""
+          }
+        ],
+        "card": {
+          "type": "custom:button-card",
+          "variables": {
+            "room_name": "[[room_name]]",
+            "media_entity": "[[media_entity]]",
+            "climate_entity": "[[climate_entity]]",
+            "temp_sensor": "[[temp_sensor]]",
+            "room_icon": "[[room_icon]]",
+            "nav_path": "[[nav_path]]",
+            "light_entity": "[[light_entity]]",
+            "card_bg": "[[card_bg]]",
+            "card_bg_on": "[[card_bg_on]]",
+            "text_color": "[[text_color]]",
+            "button_bg": "[[button_bg]]",
+            "icon_color": "[[icon_color]]"
+          },
+          "name": "[[[ return variables.room_name ]]]",
+          "icon": "[[[ return variables.room_icon ]]]",
+          "entity": "[[[ return variables.light_entity ]]]",
+          "tap_action": {
+            "action": "navigate",
+            "navigation_path": "[[[ return variables.nav_path ]]]"
+          },
+          "styles": {
+            "grid": [
+              {
+                "grid-template-areas": "\"i temp\" \"n hum\" \"buttons buttons\""
+              },
+              {
+                "grid-template-columns": "1fr 1fr"
+              },
+              {
+                "grid-template-rows": "1fr min-content min-content auto"
+              }
+            ],
+            "icon": [
+              {
+                "width": "24px"
+              },
+              {
+                "color": "[[[ return variables.text_color ]]]"
+              }
+            ],
+            "img_cell": [
+              {
+                "justify-content": "flex-start"
+              },
+              {
+                "margin-top": "0px"
+              }
+            ],
+            "name": [
+              {
+                "justify-self": "start"
+              },
+              {
+                "font-size": "14px"
+              },
+              {
+                "margin-top": "0px"
+              },
+              {
+                "color": "[[[ return variables.text_color ]]]"
+              }
+            ],
+            "card": [
+              {
+                "height": "130px"
+              },
+              {
+                "border-radius": "24px"
+              },
+              {
+                "padding": "8px 16px 19px 20px"
+              },
+              {
+                "background-color": "[[[ return variables.card_bg ]]]"
+              },
+              {
+                "--mdc-ripple-press-opacity": 0
+              }
+            ],
+            "custom_fields": {
+              "temp": [
+                {
+                  "align-self": "start"
+                },
+                {
+                  "justify-self": "end"
+                },
+                {
+                  "font-size": "13px"
+                },
+                {
+                  "font-weight": 500
+                },
+                {
+                  "margin": "4px 0 0px 0"
+                },
+                {
+                  "color": "[[[ return variables.text_color ]]]"
+                }
+              ],
+              "buttons": [
+                {
+                  "grid-area": "buttons"
+                },
+                {
+                  "display": "flex"
+                },
+                {
+                  "justify-content": "space-around"
+                },
+                {
+                  "align-items": "center"
+                },
+                {
+                  "margin-top": "8px"
+                }
+              ]
+            }
+          },
+          "custom_fields": {
+            "temp": "[[[ return `<ha-icon icon=\"${/boost/i.test((states[variables.climate_entity])?.attributes?.preset_mode||'') ? 'mdi:fire' : (((states[variables.climate_entity])?.attributes?.hvac_action ? (states[variables.climate_entity])?.attributes.hvac_action==='heating' : ((states[variables.climate_entity])?.attributes?.temperature>(states[variables.climate_entity])?.attributes?.current_temperature)) ? 'mdi:thermometer-chevron-up' : 'mdi:thermometer')}\" style=\"width: 18px; height: 18px; color: ${variables.text_color};\"></ha-icon><span>${(isNaN(parseFloat(states[variables.temp_sensor]?.state)) ? '--' : parseFloat(states[variables.temp_sensor].state).toFixed(0))}°C</span>` ]]]\n",
+            "buttons": {
+              "card": {
+                "type": "horizontal-stack",
+                "cards": [
+                  {
+                    "type": "custom:button-card",
+                    "icon": "mdi:power",
+                    "size": "50%",
+                    "styles": {
+                      "card": [
+                        {
+                          "height": "40px"
+                        },
+                        {
+                          "width": "40px"
+                        },
+                        {
+                          "background": "[[[ return variables.button_bg ]]]"
+                        },
+                        {
+                          "border-radius": "8px"
+                        },
+                        {
+                          "display": "flex"
+                        },
+                        {
+                          "align-items": "center"
+                        },
+                        {
+                          "justify-content": "center"
+                        }
+                      ],
+                      "icon": [
+                        {
+                          "color": "[[[ return states[variables.light_entity]?.state === 'on' ? variables.card_bg_on : variables.icon_color ]]]"
+                        }
+                      ]
+                    },
+                    "tap_action": {
+                      "action": "call-service",
+                      "service": "media_player.media_play_pause",
+                      "service_data": {
+                        "entity_id": "[[[ return variables.media_entity ]]]"
+                      }
+                    }
+                  },
+                  {
+                    "type": "custom:button-card",
+                    "icon": "mdi:lightbulb-outline",
+                    "size": "50%",
+                    "entity": "[[[ return variables.light_entity ]]]",
+                    "show_name": false,
+                    "styles": {
+                      "card": [
+                        {
+                          "height": "40px"
+                        },
+                        {
+                          "width": "40px"
+                        },
+                        {
+                          "background": "[[[ return variables.button_bg ]]]"
+                        },
+                        {
+                          "border-radius": "8px"
+                        },
+                        {
+                          "display": "flex"
+                        },
+                        {
+                          "align-items": "center"
+                        },
+                        {
+                          "justify-content": "center"
+                        }
+                      ],
+                      "icon": [
+                        {
+                          "color": "[[[ return states[variables.light_entity]?.state === 'on' ? variables.card_bg_on : variables.icon_color ]]]"
+                        }
+                      ]
+                    },
+                    "tap_action": {
+                      "action": "toggle"
+                    }
+                  },
+                  {
+                    "type": "custom:button-card",
+                    "icon": "[[[ return /boost/i.test(states[variables.climate_entity]?.attributes?.preset_mode||'') ? 'mdi:fire' : 'mdi:radiator' ]]]",
+                    "size": "50%",
+                    "styles": {
+                      "card": [
+                        {
+                          "height": "40px"
+                        },
+                        {
+                          "width": "40px"
+                        },
+                        {
+                          "background": "[[[ return variables.button_bg ]]]"
+                        },
+                        {
+                          "border-radius": "8px"
+                        },
+                        {
+                          "display": "flex"
+                        },
+                        {
+                          "align-items": "center"
+                        },
+                        {
+                          "justify-content": "center"
+                        }
+                      ],
+                      "icon": [
+                        {
+                          "color": "[[[ return states[variables.light_entity]?.state === 'on' ? variables.card_bg_on : variables.icon_color ]]]"
+                        }
+                      ]
+                    },
+                    "tap_action": {
+                      "action": "call-service",
+                      "service": "climate.set_preset_mode",
+                      "service_data": {
+                        "entity_id": "[[[ return variables.climate_entity ]]]",
+                        "preset_mode": "boost_30m"
+                      }
+                    }
+                  }
+                ]
+              }
+            }
+          },
+          "state": [
+            {
+              "value": "on",
+              "styles": {
+                "card": [
+                  {
+                    "background-color": "[[[ return variables.card_bg_on ]]]"
+                  }
+                ],
+                "icon": [
+                  {
+                    "color": "[[[ return variables.text_color ]]]"
+                  }
+                ],
+                "name": [
+                  {
+                    "color": "[[[ return variables.text_color ]]]"
+                  }
+                ]
+              }
+            }
+          ]
+        }
+      },
+      "room_title": {
+        "default": [
+          {
+            "ent": ""
+          },
+          {
+            "vol": ""
+          },
+          {
+            "name": ""
+          }
+        ],
+        "card": {
+          "type": "custom:button-card",
+          "name": "[[name]]",
+          "custom_fields": {
+            "badge": {
+              "card": {
+                "type": "custom:button-card",
+                "name": "[[[return states[\"[[ent]]\"]?.attributes?.status]]]",
+                "label": "[[[ const s=states[\"[[vol]]\"]?.state; if(s==null) return \"\"; return (isNaN(parseFloat(s)) || String(s).includes(\"%\")) ? s : s+\"%\"; ]]]",
+                "show_label": true,
+                "show_icon": false,
+                "entity": "[[ent]]",
+                "tap_action": {
+                  "action": "more-info",
+                  "haptic": "medium"
+                },
+                "styles": {
+                  "grid": [
+                    {
+                      "grid-template-areas": "\"n gutter l\""
+                    },
+                    {
+                      "grid-template-columns": "min-content 5px min-content"
+                    },
+                    {
+                      "grid-template-rows": "min-content"
+                    }
+                  ],
+                  "card": [
+                    {
+                      "padding": "6px 10px"
+                    },
+                    {
+                      "font-size": "12px"
+                    },
+                    {
+                      "line-height": "18px"
+                    },
+                    {
+                      "font-weight": 500
+                    },
+                    {
+                      "background": "var(--contrast20)"
+                    }
+                  ],
+                  "name": [
+                    {
+                      "color": "var(--contrast1)"
+                    }
+                  ],
+                  "label": [
+                    {
+                      "color": "var(--contrast12)"
+                    }
+                  ]
+                }
+              }
+            }
+          },
+          "styles": {
+            "grid": [
+              {
+                "grid-template-areas": "\"n\" \"badge\""
+              }
+            ],
+            "card": [
+              {
+                "background": "none"
+              },
+              {
+                "padding": "16px 0"
+              },
+              {
+                "--mdc-ripple-press-opacity": 0
+              }
+            ],
+            "name": [
+              {
+                "font-size": "32px"
+              },
+              {
+                "color": "var(--contrast20)"
+              }
+            ],
+            "custom_fields": {
+              "badge": [
+                {
+                  "margin": "16px auto 0 auto"
+                },
+                {
+                  "--mdc-ripple-press-opacity": 0.5
+                }
+              ]
+            }
+          }
+        }
+      },
+      "now_playing": {
+        "default": [
+          {
+            "ent": ""
+          }
+        ],
+        "card": {
+          "type": "custom:button-card",
+          "entity": "[[ent]]",
+          "show_entity_picture": true,
+          "show_name": false,
+          "tap_action": {
+            "action": "more-info"
+          },
+          "styles": {
+            "grid": [
+              {
+                "grid-template-areas": "\"info\""
+              },
+              {
+                "grid-template-columns": "1fr"
+              },
+              {
+                "grid-template-rows": "min-content"
+              }
+            ],
+            "card": [
+              {
+                "background": "none"
+              },
+              {
+                "padding": 0
+              },
+              {
+                "position": "relative"
+              },
+              {
+                "--mdc-ripple-press-opacity": 0
+              }
+            ],
+            "img_cell": [
+              {
+                "position": "absolute"
+              }
+            ],
+            "icon": [
+              {
+                "width": "150%"
+              },
+              {
+                "opacity": "var(--color-tint)"
+              },
+              {
+                "-webkit-filter": "blur(20px)"
+              },
+              {
+                "-moz-filter": "blur(20px)"
+              },
+              {
+                "-o-filter": "blur(20px)"
+              },
+              {
+                "-ms-filter": "blur(20px)"
+              },
+              {
+                "filter": "blur(20px)"
+              }
+            ]
+          },
+          "custom_fields": {
+            "info": {
+              "card": {
+                "type": "custom:button-card",
+                "entity": "[[ent]]",
+                "show_entity_picture": true,
+                "name": "[[[\n  if (states['[[ent]]']?.attributes?.media_title)\n    return states['[[ent]]']?.attributes?.media_title;\n  else\n    return \"Nothing is playing\";\n]]]\n",
+                "label": "[[[\n  if (states['[[ent]]']?.attributes?.media_artist)\n    return states['[[ent]]']?.attributes?.media_artist;\n  else\n    return \"\";\n]]]\n",
+                "show_label": true,
+                "show_icon": true,
+                "styles": {
+                  "grid": [
+                    {
+                      "grid-template-areas": "\"i gutter n\" \"i gutter l\" \"bar bar bar\""
+                    },
+                    {
+                      "grid-template-columns": "min-content 24px 1fr"
+                    },
+                    {
+                      "grid-template-rows": "min-content"
+                    }
+                  ],
+                  "card": [
+                    {
+                      "font-family": "var(--paper-font-body1_-_font-family, Roboto, sans-serif)"
+                    },
+                    {
+                      "background": "none"
+                    },
+                    {
+                      "border-radius": 0
+                    },
+                    {
+                      "background": "none"
+                    },
+                    {
+                      "padding": "24px"
+                    },
+                    {
+                      "--mdc-ripple-press-opacity": 0
+                    }
+                  ],
+                  "img_cell": [
+                    {
+                      "height": "80px"
+                    },
+                    {
+                      "width": "80px"
+                    },
+                    {
+                      "border-radius": "16px"
+                    }
+                  ],
+                  "icon": [
+                    {
+                      "height": "100%"
+                    },
+                    {
+                      "width": "100%"
+                    }
+                  ],
+                  "name": [
+                    {
+                      "font-size": "16px"
+                    },
+                    {
+                      "color": "var(--contrast20)"
+                    },
+                    {
+                      "width": "100%"
+                    },
+                    {
+                      "text-align": "left"
+                    },
+                    {
+                      "align-self": "end"
+                    }
+                  ],
+                  "label": [
+                    {
+                      "font-size": "12px"
+                    },
+                    {
+                      "color": "var(--contrast20)"
+                    },
+                    {
+                      "opacity": 0.5
+                    },
+                    {
+                      "width": "100%"
+                    },
+                    {
+                      "text-align": "left"
+                    },
+                    {
+                      "align-self": "start"
+                    }
+                  ],
+                  "custom_fields": {
+                    "bar": [
+                      {
+                        "grid-area": "bar"
+                      },
+                      {
+                        "width": "100%"
+                      },
+                      {
+                        "align-self": "end"
+                      }
+                    ]
+                  }
+                },
+                "custom_fields": {
+                  "bar": "[[[\nconst e=states['[[ent]]']; const a=e?.attributes||{}; const d=a.media_duration, p=a.media_position;\nif(!d||p==null) return '';\nconst playing=e.state==='playing'; let pos=p;\nif(playing&&a.media_position_updated_at) pos=Math.min(d,p+(Date.now()-new Date(a.media_position_updated_at).getTime())/1000);\nconst pct=Math.max(0,Math.min(100,pos/d*100)); const rem=Math.max(0,d-pos);\nreturn `<style>@keyframes pg{from{width:${pct}%}to{width:100%}}</style><div style=\"height:4px;border-radius:4px;background:var(--contrast4);overflow:hidden;margin-top:16px;\"><div style=\"height:100%;border-radius:4px;background:var(--contrast20);width:${pct}%;${playing?'animation:pg '+rem+'s linear forwards;':''}\"></div></div>`;\n]]]\n"
+                }
+              }
+            }
+          }
+        }
+      },
+      "light_tile": {
+        "default": [
+          {
+            "ent": ""
+          },
+          {
+            "name": ""
+          },
+          {
+            "icon": ""
+          }
+        ],
+        "card": {
+          "type": "custom:button-card",
+          "name": "[[name]]",
+          "icon": "[[icon]]",
+          "entity": "[[ent]]",
+          "tap_action": {
+            "action": "toggle",
+            "haptic": "medium"
+          },
+          "hold_action": {
+            "action": "more-info",
+            "haptic": "medium"
+          },
+          "custom_fields": {
+            "slider": {
+              "card": {
+                "type": "custom:my-slider-v2",
+                "entity": "[[ent]]",
+                "colorMode": "brightness",
+                "styles": {
+                  "container": [
+                    {
+                      "background": "none"
+                    },
+                    {
+                      "border-radius": "100px"
+                    },
+                    {
+                      "overflow": "visible"
+                    }
+                  ],
+                  "card": [
+                    {
+                      "height": "16px"
+                    },
+                    {
+                      "padding": "0 8px"
+                    },
+                    {
+                      "background": "[[[\n  if (entity.state == \"on\") return \"linear-gradient(90deg, rgba(255,255,255, 0.3) 0%, rgba(255,255,255, 1) 100%)\";\n  else return \"var(--contrast4)\";\n]]]\n"
+                    }
+                  ],
+                  "track": [
+                    {
+                      "overflow": "visible"
+                    },
+                    {
+                      "background": "none"
+                    }
+                  ],
+                  "progress": [
+                    {
+                      "background": "none"
+                    }
+                  ],
+                  "thumb": [
+                    {
+                      "background": "[[[\n  if (entity.state == \"on\") return \"var(--black)\";\n  if (entity.state == \"off\") return \"var(--contrast20)\";\n  else return \"var(--contrast8)\";\n]]]\n"
+                    },
+                    {
+                      "top": "2px"
+                    },
+                    {
+                      "right": "-6px"
+                    },
+                    {
+                      "height": "12px"
+                    },
+                    {
+                      "width": "12px"
+                    },
+                    {
+                      "border-radius": "100px"
+                    }
+                  ]
+                }
+              }
+            }
+          },
+          "styles": {
+            "grid": [
+              {
+                "grid-template-areas": "\"i\" \"n\" \"slider\""
+              },
+              {
+                "grid-template-columns": "1fr"
+              },
+              {
+                "grid-template-rows": "1fr min-content min-content"
+              }
+            ],
+            "card": [
+              {
+                "background": "var(--contrast2)"
+              },
+              {
+                "padding": "16px"
+              },
+              {
+                "--mdc-ripple-press-opacity": 0
+              },
+              {
+                "opacity": "[[[ return entity.state==='unavailable' ? 0.4 : 1 ]]]"
+              },
+              {
+                "filter": "[[[ return entity.state==='unavailable' ? 'grayscale(1)' : 'none' ]]]"
+              }
+            ],
+            "img_cell": [
+              {
+                "justify-self": "start"
+              },
+              {
+                "width": "24px"
+              }
+            ],
+            "icon": [
+              {
+                "width": "24px"
+              },
+              {
+                "height": "24px"
+              },
+              {
+                "color": "var(--contrast8)"
+              }
+            ],
+            "name": [
+              {
+                "justify-self": "start"
+              },
+              {
+                "font-size": "14px"
+              },
+              {
+                "margin": "4px 0 12px 0"
+              },
+              {
+                "color": "var(--contrast8)"
+              }
+            ]
+          },
+          "state": [
+            {
+              "value": "on",
+              "styles": {
+                "card": [
+                  {
+                    "background": "var(--yellow)"
+                  }
+                ],
+                "icon": [
+                  {
+                    "color": "var(--black)"
+                  }
+                ],
+                "name": [
+                  {
+                    "color": "var(--black)"
+                  }
+                ]
+              }
+            },
+            {
+              "value": "off",
+              "styles": {
+                "icon": [
+                  {
+                    "color": "var(--contrast20)"
+                  }
+                ],
+                "name": [
+                  {
+                    "color": "var(--contrast20)"
+                  }
+                ]
+              }
+            }
+          ]
+        }
+      },
+      "light_sliders": {
+        "default": [
+          {
+            "ent": ""
+          }
+        ],
+        "card": {
+          "type": "custom:button-card",
+          "name": "Light",
+          "show_name": false,
+          "custom_fields": {
+            "l1": "Brightness",
+            "s1": {
+              "card": {
+                "type": "custom:my-slider-v2",
+                "entity": "[[ent]]",
+                "colorMode": "brightness",
+                "styles": {
+                  "container": [
+                    {
+                      "border-radius": "100px"
+                    },
+                    {
+                      "overflow": "visible"
+                    },
+                    {
+                      "background": "none"
+                    }
+                  ],
+                  "card": [
+                    {
+                      "height": "40px"
+                    },
+                    {
+                      "padding": "0 20px"
+                    },
+                    {
+                      "background": "var(--brightness)"
+                    }
+                  ],
+                  "track": [
+                    {
+                      "overflow": "visible"
+                    },
+                    {
+                      "background": "none"
+                    }
+                  ],
+                  "progress": [
+                    {
+                      "background": "none"
+                    }
+                  ],
+                  "thumb": [
+                    {
+                      "background": "var(--black)"
+                    },
+                    {
+                      "top": "2px"
+                    },
+                    {
+                      "right": "-18px"
+                    },
+                    {
+                      "height": "36px"
+                    },
+                    {
+                      "width": "36px"
+                    },
+                    {
+                      "border-radius": "100px"
+                    }
+                  ]
+                }
+              }
+            },
+            "l2": "Colour Temperature",
+            "s2": {
+              "card": {
+                "type": "custom:my-slider-v2",
+                "entity": "[[ent]]",
+                "colorMode": "temperature",
+                "styles": {
+                  "container": [
+                    {
+                      "border-radius": "100px"
+                    },
+                    {
+                      "overflow": "visible"
+                    },
+                    {
+                      "background": "none"
+                    }
+                  ],
+                  "card": [
+                    {
+                      "height": "40px"
+                    },
+                    {
+                      "padding": "0 20px"
+                    },
+                    {
+                      "background": "var(--temperature)"
+                    }
+                  ],
+                  "track": [
+                    {
+                      "overflow": "visible"
+                    },
+                    {
+                      "background": "none"
+                    }
+                  ],
+                  "progress": [
+                    {
+                      "background": "none"
+                    }
+                  ],
+                  "thumb": [
+                    {
+                      "background": "var(--black)"
+                    },
+                    {
+                      "top": "2px"
+                    },
+                    {
+                      "right": "-18px"
+                    },
+                    {
+                      "height": "36px"
+                    },
+                    {
+                      "width": "36px"
+                    },
+                    {
+                      "border-radius": "100px"
+                    }
+                  ]
+                }
+              }
+            }
+          },
+          "styles": {
+            "grid": [
+              {
+                "grid-template-areas": "\"l1\" \"s1\" \"l2\" \"s2\""
+              },
+              {
+                "grid-template-columns": "1fr"
+              },
+              {
+                "grid-template-rows": "min-content min-content min-content min-content"
+              }
+            ],
+            "card": [
+              {
+                "background": "var(--contrast2)"
+              },
+              {
+                "padding": "16px"
+              },
+              {
+                "--mdc-ripple-press-opacity": 0
+              }
+            ],
+            "custom_fields": {
+              "l1": [
+                {
+                  "justify-self": "start"
+                },
+                {
+                  "font-size": "14px"
+                },
+                {
+                  "color": "var(--contrast20)"
+                },
+                {
+                  "margin": "4px 0 12px 0"
+                }
+              ],
+              "l2": [
+                {
+                  "justify-self": "start"
+                },
+                {
+                  "font-size": "14px"
+                },
+                {
+                  "color": "var(--contrast20)"
+                },
+                {
+                  "margin": "20px 0 12px 0"
+                }
+              ]
+            }
+          }
+        }
+      },
+      "media_controls": {
+        "default": [
+          {
+            "ent": ""
+          }
+        ],
+        "card": {
+          "square": false,
+          "type": "grid",
+          "cards": [
+            {
+              "type": "custom:button-card",
+              "icon": "mdi:power",
+              "name": "Power",
+              "tap_action": {
+                "action": "call-service",
+                "haptic": "medium",
+                "service": "media_player.media_previous_track",
+                "service_data": {
+                  "entity_id": "[[ent]]"
+                }
+              },
+              "styles": {
+                "icon": [
+                  {
+                    "width": "24px"
+                  },
+                  {
+                    "color": "var(--black)"
+                  }
+                ],
+                "img_cell": [
+                  {
+                    "justify-content": "flex-start"
+                  },
+                  {
+                    "margin-top": "0px"
+                  }
+                ],
+                "name": [
+                  {
+                    "justify-self": "start"
+                  },
+                  {
+                    "font-size": "14px"
+                  },
+                  {
+                    "margin-top": "0px"
+                  },
+                  {
+                    "color": "var(--black)"
+                  }
+                ],
+                "card": [
+                  {
+                    "height": "84px"
+                  },
+                  {
+                    "border-radius": "24px"
+                  },
+                  {
+                    "padding": "8px 0px 16px 20px"
+                  },
+                  {
+                    "background-color": "var(--red)"
+                  }
+                ],
+                "grid": [
+                  {
+                    "grid-template-areas": "\"i\" \"n\""
+                  }
+                ]
+              }
+            },
+            {
+              "type": "custom:button-card",
+              "icon": "mdi:stop",
+              "name": "Stop",
+              "tap_action": {
+                "action": "call-service",
+                "haptic": "medium",
+                "service": "media_player.media_stop",
+                "service_data": {
+                  "entity_id": "[[ent]]"
+                }
+              },
+              "styles": {
+                "icon": [
+                  {
+                    "width": "24px"
+                  },
+                  {
+                    "color": "var(--contrast20)"
+                  }
+                ],
+                "img_cell": [
+                  {
+                    "justify-content": "flex-start"
+                  },
+                  {
+                    "margin-top": "0px"
+                  }
+                ],
+                "name": [
+                  {
+                    "justify-self": "start"
+                  },
+                  {
+                    "font-size": "14px"
+                  },
+                  {
+                    "margin-top": "0px"
+                  },
+                  {
+                    "color": "var(--contrast20)"
+                  }
+                ],
+                "card": [
+                  {
+                    "height": "84px"
+                  },
+                  {
+                    "border-radius": "24px"
+                  },
+                  {
+                    "padding": "8px 0px 16px 20px"
+                  },
+                  {
+                    "background-color": "var(--contrast2)"
+                  }
+                ],
+                "grid": [
+                  {
+                    "grid-template-areas": "\"i\" \"n\""
+                  }
+                ]
+              }
+            },
+            {
+              "type": "custom:button-card",
+              "icon": "mdi:play",
+              "entity": "[[ent]]",
+              "name": "Play",
+              "tap_action": {
+                "action": "call-service",
+                "haptic": "medium",
+                "service": "media_player.media_play_pause",
+                "target": {
+                  "entity_id": "[[ent]]"
+                }
+              },
+              "styles": {
+                "icon": [
+                  {
+                    "width": "24px"
+                  },
+                  {
+                    "color": "var(--black)"
+                  }
+                ],
+                "img_cell": [
+                  {
+                    "justify-content": "flex-start"
+                  },
+                  {
+                    "margin-top": "0px"
+                  }
+                ],
+                "name": [
+                  {
+                    "justify-self": "start"
+                  },
+                  {
+                    "font-size": "14px"
+                  },
+                  {
+                    "margin-top": "0px"
+                  },
+                  {
+                    "color": "var(--black)"
+                  }
+                ],
+                "card": [
+                  {
+                    "height": "184px"
+                  },
+                  {
+                    "border-radius": "24px"
+                  },
+                  {
+                    "padding": "108px 0px 16px 20px"
+                  },
+                  {
+                    "background-color": "var(--green)"
+                  }
+                ],
+                "grid": [
+                  {
+                    "grid-template-areas": "\"i\" \"n\""
+                  }
+                ]
+              },
+              "state": [
+                {
+                  "value": "playing",
+                  "name": "Pause",
+                  "icon": "mdi:pause",
+                  "styles": {
+                    "card": [
+                      {
+                        "background-color": "var(--yellow)"
+                      }
+                    ]
+                  }
+                }
+              ]
+            },
+            {
+              "square": false,
+              "type": "grid",
+              "cards": [
+                {
+                  "type": "custom:button-card",
+                  "icon": "mdi:rewind-outline",
+                  "name": "Previous",
+                  "tap_action": {
+                    "action": "call-service",
+                    "haptic": "medium",
+                    "service": "media_player.media_previous_track",
+                    "service_data": {
+                      "entity_id": "[[ent]]"
+                    }
+                  },
+                  "styles": {
+                    "icon": [
+                      {
+                        "width": "24px"
+                      },
+                      {
+                        "color": "var(--contrast20)"
+                      }
+                    ],
+                    "img_cell": [
+                      {
+                        "justify-content": "flex-start"
+                      },
+                      {
+                        "margin-top": "0px"
+                      }
+                    ],
+                    "name": [
+                      {
+                        "justify-self": "start"
+                      },
+                      {
+                        "font-size": "14px"
+                      },
+                      {
+                        "margin-top": "0px"
+                      },
+                      {
+                        "color": "var(--contrast20)"
+                      }
+                    ],
+                    "card": [
+                      {
+                        "height": "84px"
+                      },
+                      {
+                        "border-radius": "24px"
+                      },
+                      {
+                        "padding": "8px 0px 16px 20px"
+                      },
+                      {
+                        "background-color": "var(--contrast2)"
+                      }
+                    ],
+                    "grid": [
+                      {
+                        "grid-template-areas": "\"i\" \"n\""
+                      }
+                    ]
+                  }
+                },
+                {
+                  "type": "custom:button-card",
+                  "icon": "mdi:skip-next-outline",
+                  "name": "Next",
+                  "tap_action": {
+                    "action": "call-service",
+                    "haptic": "medium",
+                    "service": "media_player.media_next_track",
+                    "service_data": {
+                      "entity_id": "[[ent]]"
+                    }
+                  },
+                  "styles": {
+                    "icon": [
+                      {
+                        "width": "24px"
+                      },
+                      {
+                        "color": "var(--contrast20)"
+                      }
+                    ],
+                    "img_cell": [
+                      {
+                        "justify-content": "flex-start"
+                      },
+                      {
+                        "margin-top": "0px"
+                      }
+                    ],
+                    "name": [
+                      {
+                        "justify-self": "start"
+                      },
+                      {
+                        "font-size": "14px"
+                      },
+                      {
+                        "margin-top": "0px"
+                      },
+                      {
+                        "color": "var(--contrast20)"
+                      }
+                    ],
+                    "card": [
+                      {
+                        "height": "84px"
+                      },
+                      {
+                        "border-radius": "24px"
+                      },
+                      {
+                        "padding": "8px 0px 16px 20px"
+                      },
+                      {
+                        "background-color": "var(--contrast2)"
+                      }
+                    ],
+                    "grid": [
+                      {
+                        "grid-template-areas": "\"i\" \"n\""
+                      }
+                    ]
+                  }
+                }
+              ],
+              "columns": 1
+            },
+            {
+              "type": "custom:button-card",
+              "icon": "mdi:volume-minus",
+              "name": "Volume down",
+              "tap_action": {
+                "action": "call-service",
+                "haptic": "medium",
+                "service": "media_player.volume_down",
+                "service_data": {
+                  "entity_id": "[[ent]]"
+                }
+              },
+              "styles": {
+                "icon": [
+                  {
+                    "width": "24px"
+                  },
+                  {
+                    "color": "var(--contrast20)"
+                  }
+                ],
+                "img_cell": [
+                  {
+                    "justify-content": "flex-start"
+                  },
+                  {
+                    "margin-top": "0px"
+                  }
+                ],
+                "name": [
+                  {
+                    "justify-self": "start"
+                  },
+                  {
+                    "font-size": "14px"
+                  },
+                  {
+                    "margin-top": "0px"
+                  },
+                  {
+                    "color": "var(--contrast20)"
+                  }
+                ],
+                "card": [
+                  {
+                    "height": "84px"
+                  },
+                  {
+                    "border-radius": "24px"
+                  },
+                  {
+                    "padding": "8px 0px 16px 20px"
+                  },
+                  {
+                    "background-color": "var(--contrast2)"
+                  }
+                ],
+                "grid": [
+                  {
+                    "grid-template-areas": "\"i\" \"n\""
+                  }
+                ]
+              }
+            },
+            {
+              "type": "custom:button-card",
+              "icon": "mdi:volume-plus",
+              "name": "Volume up",
+              "tap_action": {
+                "action": "call-service",
+                "haptic": "medium",
+                "service": "media_player.volume_up",
+                "service_data": {
+                  "entity_id": "[[ent]]"
+                }
+              },
+              "styles": {
+                "icon": [
+                  {
+                    "width": "24px"
+                  },
+                  {
+                    "color": "var(--contrast20)"
+                  }
+                ],
+                "img_cell": [
+                  {
+                    "justify-content": "flex-start"
+                  },
+                  {
+                    "margin-top": "0px"
+                  }
+                ],
+                "name": [
+                  {
+                    "justify-self": "start"
+                  },
+                  {
+                    "font-size": "14px"
+                  },
+                  {
+                    "margin-top": "0px"
+                  },
+                  {
+                    "color": "var(--contrast20)"
+                  }
+                ],
+                "card": [
+                  {
+                    "height": "84px"
+                  },
+                  {
+                    "border-radius": "24px"
+                  },
+                  {
+                    "padding": "8px 0px 16px 20px"
+                  },
+                  {
+                    "background-color": "var(--contrast2)"
+                  }
+                ],
+                "grid": [
+                  {
+                    "grid-template-areas": "\"i\" \"n\""
+                  }
+                ]
+              }
+            }
+          ],
+          "columns": 2
+        }
+      },
+      "volume_slider": {
+        "default": [
+          {
+            "ent": ""
+          }
+        ],
+        "card": {
+          "type": "custom:button-card",
+          "name": "Volume",
+          "custom_fields": {
+            "slider": {
+              "card": {
+                "type": "custom:my-slider-v2",
+                "entity": "[[ent]]",
+                "styles": {
+                  "container": [
+                    {
+                      "border-radius": "100px"
+                    },
+                    {
+                      "overflow": "visible"
+                    },
+                    {
+                      "background": "none"
+                    }
+                  ],
+                  "card": [
+                    {
+                      "height": "40px"
+                    },
+                    {
+                      "padding": "0 20px"
+                    },
+                    {
+                      "background": "var(--white)"
+                    }
+                  ],
+                  "track": [
+                    {
+                      "overflow": "visible"
+                    },
+                    {
+                      "background": "none"
+                    }
+                  ],
+                  "progress": [
+                    {
+                      "background": "none"
+                    }
+                  ],
+                  "thumb": [
+                    {
+                      "background": "var(--black)"
+                    },
+                    {
+                      "top": "2px"
+                    },
+                    {
+                      "right": "-18px"
+                    },
+                    {
+                      "height": "36px"
+                    },
+                    {
+                      "width": "36px"
+                    },
+                    {
+                      "border-radius": "100px"
+                    }
+                  ]
+                }
+              }
+            }
+          },
+          "styles": {
+            "grid": [
+              {
+                "grid-template-areas": "\"n\" \"slider\""
+              },
+              {
+                "grid-template-columns": "1fr"
+              },
+              {
+                "grid-template-rows": "1fr min-content min-content"
+              }
+            ],
+            "card": [
+              {
+                "background": "var(--contrast3)"
+              },
+              {
+                "padding": "16px"
+              },
+              {
+                "--mdc-ripple-press-opacity": 0
+              }
+            ],
+            "name": [
+              {
+                "justify-self": "start"
+              },
+              {
+                "font-size": "14px"
+              },
+              {
+                "margin": "4px 0 12px 0"
+              },
+              {
+                "color": "var(--contrast20)"
+              }
+            ]
+          }
+        }
+      },
+      "mode_btn": {
+        "default": [
+          {
+            "ent": ""
+          },
+          {
+            "on": ""
+          },
+          {
+            "off": ""
+          },
+          {
+            "name": ""
+          }
+        ],
+        "card": {
+          "type": "custom:button-card",
+          "entity": "[[ent]]",
+          "name": "[[name]]",
+          "icon": "[[[ return entity.state==='on' ? '[[on]]' : '[[off]]' ]]]",
+          "show_name": true,
+          "tap_action": {
+            "action": "toggle",
+            "haptic": "medium"
+          },
+          "styles": {
+            "card": [
+              {
+                "border-radius": "24px"
+              },
+              {
+                "background-color": "var(--contrast2)"
+              },
+              {
+                "padding": "12px 8px"
+              },
+              {
+                "--mdc-ripple-press-opacity": 0
+              }
+            ],
+            "icon": [
+              {
+                "width": "24px"
+              },
+              {
+                "color": "var(--contrast20)"
+              }
+            ],
+            "name": [
+              {
+                "font-size": "11px"
+              },
+              {
+                "color": "var(--contrast12)"
+              },
+              {
+                "margin-top": "4px"
+              }
+            ]
+          }
+        }
+      },
+      "heat_tile": {
+        "default": [
+          {
+            "ent": ""
+          },
+          {
+            "name": ""
+          }
+        ],
+        "card": {
+          "type": "custom:button-card",
+          "entity": "[[ent]]",
+          "name": "[[name]]",
+          "icon": "[[[ return /boost/i.test(states['[[ent]]']?.attributes?.preset_mode||'') ? 'mdi:fire' : ((states['[[ent]]']?.attributes?.hvac_action==='heating') ? 'mdi:thermometer-chevron-up' : 'mdi:thermometer') ]]]",
+          "tap_action": {
+            "action": "more-info"
+          },
+          "styles": {
+            "grid": [
+              {
+                "grid-template-areas": "\"i temp\" \"n n\" \"status status\" \"buttons buttons\""
+              },
+              {
+                "grid-template-columns": "1fr 1fr"
+              },
+              {
+                "grid-template-rows": "min-content min-content min-content auto"
+              }
+            ],
+            "card": [
+              {
+                "border-radius": "24px"
+              },
+              {
+                "padding": "16px"
+              },
+              {
+                "background-color": "var(--contrast2)"
+              },
+              {
+                "--mdc-ripple-press-opacity": 0
+              },
+              {
+                "opacity": "[[[ return entity.state==='unavailable' ? 0.4 : 1 ]]]"
+              },
+              {
+                "filter": "[[[ return entity.state==='unavailable' ? 'grayscale(1)' : 'none' ]]]"
+              }
+            ],
+            "icon": [
+              {
+                "width": "24px"
+              },
+              {
+                "color": "var(--contrast20)"
+              }
+            ],
+            "img_cell": [
+              {
+                "justify-self": "start"
+              },
+              {
+                "width": "24px"
+              },
+              {
+                "margin": "0"
+              }
+            ],
+            "name": [
+              {
+                "justify-self": "start"
+              },
+              {
+                "font-size": "14px"
+              },
+              {
+                "margin": "8px 0 0 0"
+              },
+              {
+                "color": "var(--contrast20)"
+              }
+            ],
+            "custom_fields": {
+              "temp": [
+                {
+                  "justify-self": "end"
+                },
+                {
+                  "font-size": "28px"
+                },
+                {
+                  "font-weight": 500
+                },
+                {
+                  "color": "var(--contrast20)"
+                }
+              ],
+              "status": [
+                {
+                  "justify-self": "start"
+                },
+                {
+                  "font-size": "12px"
+                },
+                {
+                  "color": "var(--contrast12)"
+                },
+                {
+                  "margin": "2px 0 12px 0"
+                }
+              ],
+              "buttons": [
+                {
+                  "grid-area": "buttons"
+                },
+                {
+                  "display": "flex"
+                },
+                {
+                  "justify-content": "space-between"
+                }
+              ]
+            }
+          },
+          "custom_fields": {
+            "temp": "[[[ const v=parseFloat(states['[[ent]]']?.attributes?.current_temperature); return isNaN(v)?'--':v.toFixed(1)+'\\u00b0'; ]]]",
+            "status": "[[[ const c=states['[[ent]]']; if(!c||c.state==='unavailable') return 'Offline'; const act=c.attributes?.hvac_action==='heating'?'Heating':(c.state==='off'?'Off':'Idle'); const m=c.state==='auto'?'Schedule':(c.state==='heat'?'Manual':'Off'); const t=c.attributes?.temperature; return act+' \\u00b7 '+m+' \\u00b7 target '+(t!=null?t+'\\u00b0':'--'); ]]]",
+            "buttons": {
+              "card": {
+                "type": "horizontal-stack",
+                "cards": [
+                  {
+                    "type": "custom:button-card",
+                    "icon": "mdi:minus",
+                    "size": "50%",
+                    "styles": {
+                      "card": [
+                        {
+                          "height": "40px"
+                        },
+                        {
+                          "width": "40px"
+                        },
+                        {
+                          "background": "var(--contrast4)"
+                        },
+                        {
+                          "border-radius": "8px"
+                        },
+                        {
+                          "display": "flex"
+                        },
+                        {
+                          "align-items": "center"
+                        },
+                        {
+                          "justify-content": "center"
+                        },
+                        {
+                          "--mdc-ripple-press-opacity": 0
+                        }
+                      ],
+                      "icon": [
+                        {
+                          "color": "var(--contrast20)"
+                        }
+                      ]
+                    },
+                    "tap_action": {
+                      "action": "call-service",
+                      "service": "climate.set_temperature",
+                      "service_data": {
+                        "entity_id": "[[ent]]",
+                        "temperature": "[[[ return Math.max(5,(states['[[ent]]']?.attributes?.temperature??17)-0.5) ]]]"
+                      }
+                    }
+                  },
+                  {
+                    "type": "custom:button-card",
+                    "icon": "mdi:plus",
+                    "size": "50%",
+                    "styles": {
+                      "card": [
+                        {
+                          "height": "40px"
+                        },
+                        {
+                          "width": "40px"
+                        },
+                        {
+                          "background": "var(--contrast4)"
+                        },
+                        {
+                          "border-radius": "8px"
+                        },
+                        {
+                          "display": "flex"
+                        },
+                        {
+                          "align-items": "center"
+                        },
+                        {
+                          "justify-content": "center"
+                        },
+                        {
+                          "--mdc-ripple-press-opacity": 0
+                        }
+                      ],
+                      "icon": [
+                        {
+                          "color": "var(--contrast20)"
+                        }
+                      ]
+                    },
+                    "tap_action": {
+                      "action": "call-service",
+                      "service": "climate.set_temperature",
+                      "service_data": {
+                        "entity_id": "[[ent]]",
+                        "temperature": "[[[ return Math.min(30,(states['[[ent]]']?.attributes?.temperature??17)+0.5) ]]]"
+                      }
+                    }
+                  },
+                  {
+                    "type": "custom:button-card",
+                    "icon": "[[[ return {auto:'mdi:calendar-clock',heat:'mdi:hand-front-right',off:'mdi:power'}[entity.state]||'mdi:calendar-clock' ]]]",
+                    "size": "50%",
+                    "styles": {
+                      "card": [
+                        {
+                          "height": "40px"
+                        },
+                        {
+                          "width": "40px"
+                        },
+                        {
+                          "background": "var(--contrast4)"
+                        },
+                        {
+                          "border-radius": "8px"
+                        },
+                        {
+                          "display": "flex"
+                        },
+                        {
+                          "align-items": "center"
+                        },
+                        {
+                          "justify-content": "center"
+                        },
+                        {
+                          "--mdc-ripple-press-opacity": 0
+                        }
+                      ],
+                      "icon": [
+                        {
+                          "color": "var(--contrast20)"
+                        }
+                      ]
+                    },
+                    "tap_action": {
+                      "action": "call-service",
+                      "service": "climate.set_hvac_mode",
+                      "service_data": {
+                        "entity_id": "[[ent]]",
+                        "hvac_mode": "[[[ return {auto:'heat',heat:'off',off:'auto'}[states['[[ent]]']?.state]||'auto' ]]]"
+                      }
+                    },
+                    "entity": "[[ent]]",
+                    "show_name": false
+                  },
+                  {
+                    "type": "custom:button-card",
+                    "icon": "[[[ return /boost/i.test(entity.attributes?.preset_mode||'') ? 'mdi:fire' : 'mdi:rocket-launch-outline' ]]]",
+                    "size": "50%",
+                    "styles": {
+                      "card": [
+                        {
+                          "height": "40px"
+                        },
+                        {
+                          "width": "40px"
+                        },
+                        {
+                          "background": "var(--contrast4)"
+                        },
+                        {
+                          "border-radius": "8px"
+                        },
+                        {
+                          "display": "flex"
+                        },
+                        {
+                          "align-items": "center"
+                        },
+                        {
+                          "justify-content": "center"
+                        },
+                        {
+                          "--mdc-ripple-press-opacity": 0
+                        }
+                      ],
+                      "icon": [
+                        {
+                          "color": "var(--contrast20)"
+                        }
+                      ]
+                    },
+                    "tap_action": {
+                      "action": "call-service",
+                      "service": "climate.set_preset_mode",
+                      "service_data": {
+                        "entity_id": "[[ent]]",
+                        "preset_mode": "[[[ return /boost/i.test(states['[[ent]]']?.attributes?.preset_mode||'') ? 'cancel_overrides' : 'boost_30m' ]]]"
+                      }
+                    },
+                    "entity": "[[ent]]",
+                    "show_name": false
+                  }
+                ]
+              }
+            }
+          }
+        }
+      },
+      "printer_controls": {
+        "default": [
+          {
+            "p": "device"
+          }
+        ],
+        "card": {
+          "type": "vertical-stack",
+          "cards": [
+            {
+              "type": "grid",
+              "columns": 4,
+              "square": false,
+              "cards": [
+                {
+                  "type": "custom:button-card",
+                  "entity": "button.[[p]]_pause",
+                  "icon": "mdi:pause",
+                  "name": "Pause",
+                  "show_name": true,
+                  "tap_action": {
+                    "action": "call-service",
+                    "service": "button.press",
+                    "service_data": {
+                      "entity_id": "button.[[p]]_pause"
+                    },
+                    "haptic": "medium"
+                  },
+                  "styles": {
+                    "card": [
+                      {
+                        "border-radius": "24px"
+                      },
+                      {
+                        "background-color": "var(--contrast2)"
+                      },
+                      {
+                        "padding": "14px 4px"
+                      },
+                      {
+                        "--mdc-ripple-press-opacity": 0
+                      },
+                      {
+                        "opacity": "[[[ return entity.state==='unavailable' ? 0.4 : 1 ]]]"
+                      }
+                    ],
+                    "icon": [
+                      {
+                        "width": "24px"
+                      },
+                      {
+                        "color": "var(--contrast20)"
+                      }
+                    ],
+                    "name": [
+                      {
+                        "font-size": "11px"
+                      },
+                      {
+                        "color": "var(--contrast12)"
+                      },
+                      {
+                        "margin-top": "4px"
+                      }
+                    ]
+                  }
+                },
+                {
+                  "type": "custom:button-card",
+                  "entity": "button.[[p]]_resume",
+                  "icon": "mdi:play",
+                  "name": "Resume",
+                  "show_name": true,
+                  "tap_action": {
+                    "action": "call-service",
+                    "service": "button.press",
+                    "service_data": {
+                      "entity_id": "button.[[p]]_resume"
+                    },
+                    "haptic": "medium"
+                  },
+                  "styles": {
+                    "card": [
+                      {
+                        "border-radius": "24px"
+                      },
+                      {
+                        "background-color": "var(--contrast2)"
+                      },
+                      {
+                        "padding": "14px 4px"
+                      },
+                      {
+                        "--mdc-ripple-press-opacity": 0
+                      },
+                      {
+                        "opacity": "[[[ return entity.state==='unavailable' ? 0.4 : 1 ]]]"
+                      }
+                    ],
+                    "icon": [
+                      {
+                        "width": "24px"
+                      },
+                      {
+                        "color": "var(--contrast20)"
+                      }
+                    ],
+                    "name": [
+                      {
+                        "font-size": "11px"
+                      },
+                      {
+                        "color": "var(--contrast12)"
+                      },
+                      {
+                        "margin-top": "4px"
+                      }
+                    ]
+                  }
+                },
+                {
+                  "type": "custom:button-card",
+                  "entity": "button.[[p]]_stop",
+                  "icon": "mdi:stop",
+                  "name": "Stop",
+                  "show_name": true,
+                  "tap_action": {
+                    "action": "call-service",
+                    "service": "button.press",
+                    "service_data": {
+                      "entity_id": "button.[[p]]_stop"
+                    },
+                    "haptic": "medium"
+                  },
+                  "styles": {
+                    "card": [
+                      {
+                        "border-radius": "24px"
+                      },
+                      {
+                        "background-color": "var(--contrast2)"
+                      },
+                      {
+                        "padding": "14px 4px"
+                      },
+                      {
+                        "--mdc-ripple-press-opacity": 0
+                      },
+                      {
+                        "opacity": "[[[ return entity.state==='unavailable' ? 0.4 : 1 ]]]"
+                      }
+                    ],
+                    "icon": [
+                      {
+                        "width": "24px"
+                      },
+                      {
+                        "color": "var(--contrast20)"
+                      }
+                    ],
+                    "name": [
+                      {
+                        "font-size": "11px"
+                      },
+                      {
+                        "color": "var(--contrast12)"
+                      },
+                      {
+                        "margin-top": "4px"
+                      }
+                    ]
+                  }
+                },
+                {
+                  "type": "custom:button-card",
+                  "entity": "light.[[p]]_chamber_light",
+                  "icon": "[[[ return entity.state==='on' ? 'mdi:lightbulb-on' : 'mdi:lightbulb-outline' ]]]",
+                  "name": "Light",
+                  "show_name": true,
+                  "tap_action": {
+                    "action": "toggle",
+                    "haptic": "medium"
+                  },
+                  "styles": {
+                    "card": [
+                      {
+                        "border-radius": "24px"
+                      },
+                      {
+                        "background-color": "var(--contrast2)"
+                      },
+                      {
+                        "padding": "14px 4px"
+                      },
+                      {
+                        "--mdc-ripple-press-opacity": 0
+                      },
+                      {
+                        "opacity": "[[[ return entity.state==='unavailable' ? 0.4 : 1 ]]]"
+                      }
+                    ],
+                    "icon": [
+                      {
+                        "width": "24px"
+                      },
+                      {
+                        "color": "var(--contrast20)"
+                      }
+                    ],
+                    "name": [
+                      {
+                        "font-size": "11px"
+                      },
+                      {
+                        "color": "var(--contrast12)"
+                      },
+                      {
+                        "margin-top": "4px"
+                      }
+                    ]
+                  }
+                }
+              ]
+            },
+            {
+              "type": "custom:button-card",
+              "entity": "select.[[p]]_printing_speed",
+              "icon": "mdi:speedometer",
+              "name": "[[[ const s=states['sensor.[[p]]_speed_profile']?.state||'--'; return 'Speed · '+s.charAt(0).toUpperCase()+s.slice(1) ]]]",
+              "show_name": true,
+              "tap_action": {
+                "action": "call-service",
+                "service": "select.select_next",
+                "service_data": {
+                  "entity_id": "select.[[p]]_printing_speed",
+                  "cycle": true
+                },
+                "haptic": "medium"
+              },
+              "styles": {
+                "card": [
+                  {
+                    "border-radius": "24px"
+                  },
+                  {
+                    "background-color": "var(--contrast2)"
+                  },
+                  {
+                    "padding": "14px 4px"
+                  },
+                  {
+                    "--mdc-ripple-press-opacity": 0
+                  },
+                  {
+                    "opacity": "[[[ return entity.state==='unavailable' ? 0.4 : 1 ]]]"
+                  }
+                ],
+                "icon": [
+                  {
+                    "width": "24px"
+                  },
+                  {
+                    "color": "var(--contrast20)"
+                  }
+                ],
+                "name": [
+                  {
+                    "font-size": "11px"
+                  },
+                  {
+                    "color": "var(--contrast12)"
+                  },
+                  {
+                    "margin-top": "4px"
+                  }
+                ]
+              }
+            }
+          ]
+        }
+      },
+      "printer_ams": {
+        "default": [
+          {
+            "p": "device"
+          }
+        ],
+        "card": {
+          "type": "custom:button-card",
+          "tap_action": {
+            "action": "none"
+          },
+          "custom_fields": {
+            "body": "[[[\nconst trays=[1,2,3,4].map(i=>states['sensor.[[p]]_ams_1_tray_'+i]); const hum=states['sensor.[[p]]_ams_1_humidity_index']?.state;\nconst cell=(t)=>{const a=t?.attributes||{}; const col=(a.color||'#00000000'); const empty=!t||t.state==='Empty'||col.endsWith('00000000')||t.state==='unavailable';\n return `<div style=\"border-radius:16px;background:var(--contrast4);padding:12px 6px;text-align:center;${a.active?'outline:2px solid var(--contrast20);':''}\"><div style=\"width:36px;height:36px;border-radius:50%;margin:0 auto 8px;box-sizing:border-box;background:${empty?'transparent':col.slice(0,7)};border:${empty?'2px dashed var(--contrast12)':'2px solid var(--contrast8)'};\"></div><div style=\"font-size:12px;color:var(--contrast20);\">${empty?'Empty':(a.type||t.state)}</div></div>`;};\nreturn `<div style=\"display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;\"><span style=\"font-size:14px;color:var(--contrast20);\">AMS Lite</span><span style=\"font-size:12px;color:var(--contrast12);\">Humidity ${hum??'--'}</span></div><div style=\"display:grid;grid-template-columns:repeat(4,1fr);gap:10px;\">${trays.map(cell).join('')}</div>`;\n]]]"
+          },
+          "styles": {
+            "grid": [
+              {
+                "grid-template-areas": "\"body\""
+              },
+              {
+                "grid-template-columns": "1fr"
+              }
+            ],
+            "card": [
+              {
+                "border-radius": "24px"
+              },
+              {
+                "padding": "16px"
+              },
+              {
+                "background-color": "var(--contrast2)"
+              },
+              {
+                "--mdc-ripple-press-opacity": 0
+              }
+            ],
+            "custom_fields": {
+              "body": [
+                {
+                  "width": "100%"
+                }
+              ]
+            }
+          }
+        }
+      },
+      "bambu_status": {
+        "default": [
+          {
+            "printer": ""
+          }
+        ],
+        "card": {
+          "type": "custom:ha-bambulab-print_status-card",
+          "printer": "[[printer]]",
+          "style": "graphic"
+        }
+      },
+      "media_tile": {
+        "default": [
+          {
+            "ent": ""
+          },
+          {
+            "name": ""
+          },
+          {
+            "icon": "mdi:speaker"
+          },
+          {
+            "nav": "/lovelace/home"
+          }
+        ],
+        "card": {
+          "type": "custom:button-card",
+          "entity": "[[ent]]",
+          "name": "[[name]]",
+          "icon": "[[icon]]",
+          "tap_action": {
+            "action": "navigate",
+            "navigation_path": "[[nav]]"
+          },
+          "custom_fields": {
+            "status": "[[[ const a=entity.attributes||{}; if(entity.state==='unavailable') return 'Unavailable'; if(entity.state==='off') return 'Off'; return a.media_title ? a.media_title+(a.media_artist?' · '+a.media_artist:'') : (entity.state==='playing'?'Playing':'On'); ]]]",
+            "buttons": {
+              "card": {
+                "type": "horizontal-stack",
+                "cards": [
+                  {
+                    "type": "custom:button-card",
+                    "entity": "[[ent]]",
+                    "icon": "mdi:power",
+                    "size": "50%",
+                    "show_name": false,
+                    "tap_action": {
+                      "action": "call-service",
+                      "service": "media_player.toggle",
+                      "service_data": {
+                        "entity_id": "[[ent]]"
+                      },
+                      "haptic": "medium"
+                    },
+                    "styles": {
+                      "card": [
+                        {
+                          "height": "40px"
+                        },
+                        {
+                          "width": "40px"
+                        },
+                        {
+                          "background": "var(--contrast4)"
+                        },
+                        {
+                          "border-radius": "8px"
+                        },
+                        {
+                          "--mdc-ripple-press-opacity": 0
+                        }
+                      ],
+                      "icon": [
+                        {
+                          "color": "var(--contrast20)"
+                        }
+                      ]
+                    }
+                  },
+                  {
+                    "type": "custom:button-card",
+                    "entity": "[[ent]]",
+                    "icon": "[[[ return entity.state==='playing' ? 'mdi:pause' : 'mdi:play' ]]]",
+                    "size": "50%",
+                    "show_name": false,
+                    "tap_action": {
+                      "action": "call-service",
+                      "service": "media_player.media_play_pause",
+                      "service_data": {
+                        "entity_id": "[[ent]]"
+                      },
+                      "haptic": "medium"
+                    },
+                    "styles": {
+                      "card": [
+                        {
+                          "height": "40px"
+                        },
+                        {
+                          "width": "40px"
+                        },
+                        {
+                          "background": "var(--contrast4)"
+                        },
+                        {
+                          "border-radius": "8px"
+                        },
+                        {
+                          "--mdc-ripple-press-opacity": 0
+                        }
+                      ],
+                      "icon": [
+                        {
+                          "color": "var(--contrast20)"
+                        }
+                      ]
+                    }
+                  }
+                ]
+              }
+            }
+          },
+          "styles": {
+            "grid": [
+              {
+                "grid-template-areas": "\"i buttons\" \"n n\" \"status status\""
+              },
+              {
+                "grid-template-columns": "1fr auto"
+              },
+              {
+                "grid-template-rows": "min-content min-content min-content"
+              }
+            ],
+            "card": [
+              {
+                "border-radius": "24px"
+              },
+              {
+                "padding": "16px"
+              },
+              {
+                "background-color": "var(--contrast2)"
+              },
+              {
+                "--mdc-ripple-press-opacity": 0
+              },
+              {
+                "opacity": "[[[ return entity.state==='unavailable' ? 0.4 : 1 ]]]"
+              },
+              {
+                "filter": "[[[ return entity.state==='unavailable' ? 'grayscale(1)' : 'none' ]]]"
+              }
+            ],
+            "img_cell": [
+              {
+                "justify-self": "start"
+              },
+              {
+                "width": "24px"
+              },
+              {
+                "margin": "0"
+              }
+            ],
+            "icon": [
+              {
+                "width": "24px"
+              },
+              {
+                "color": "var(--contrast20)"
+              }
+            ],
+            "name": [
+              {
+                "justify-self": "start"
+              },
+              {
+                "font-size": "14px"
+              },
+              {
+                "margin": "12px 0 0 0"
+              },
+              {
+                "color": "var(--contrast20)"
+              }
+            ],
+            "custom_fields": {
+              "status": [
+                {
+                  "justify-self": "start"
+                },
+                {
+                  "font-size": "12px"
+                },
+                {
+                  "color": "var(--contrast12)"
+                },
+                {
+                  "margin": "2px 0 0 0"
+                },
+                {
+                  "text-align": "left"
+                },
+                {
+                  "white-space": "nowrap"
+                },
+                {
+                  "overflow": "hidden"
+                },
+                {
+                  "text-overflow": "ellipsis"
+                },
+                {
+                  "max-width": "100%"
+                }
+              ],
+              "buttons": [
+                {
+                  "justify-self": "end"
+                },
+                {
+                  "display": "flex"
+                },
+                {
+                  "gap": "8px"
+                }
+              ]
+            }
+          }
+        }
+      },
+      "stat_tile": {
+        "default": [
+          {
+            "ent": ""
+          },
+          {
+            "label": ""
+          },
+          {
+            "icon": "mdi:information"
+          },
+          {
+            "unit": ""
+          },
+          {
+            "dec": 0
+          }
+        ],
+        "card": {
+          "type": "custom:button-card",
+          "tap_action": {
+            "action": "none"
+          },
+          "custom_fields": {
+            "body": "[[[\nconst s=states['[[ent]]']; const v=s?.state; const bad=!s||['unavailable','unknown'].includes(v);\nconst n=parseFloat(v); const val=bad?'--':(isNaN(n)?v:(n>=100?String(Math.round(n)):n.toFixed([[dec]])));\nreturn `<div style=\"display:grid;grid-template-columns:auto 1fr;align-items:center;justify-items:start;column-gap:8px;width:100%;color:var(--contrast12);font-size:12px;\"><ha-icon icon=\"[[icon]]\" style=\"--mdc-icon-size:18px;color:var(--contrast20);\"></ha-icon><span>[[label]]</span></div><div style=\"margin-top:10px;font-size:28px;color:var(--contrast20);opacity:${bad?0.4:1};\">${val}<span style=\"font-size:13px;color:var(--contrast12);margin-left:4px;\">${bad?'':'[[unit]]'}</span></div>`;\n]]]"
+          },
+          "styles": {
+            "grid": [
+              {
+                "grid-template-areas": "\"body\""
+              },
+              {
+                "grid-template-columns": "1fr"
+              }
+            ],
+            "card": [
+              {
+                "border-radius": "24px"
+              },
+              {
+                "padding": "16px"
+              },
+              {
+                "background-color": "var(--contrast2)"
+              },
+              {
+                "--mdc-ripple-press-opacity": 0
+              }
+            ],
+            "custom_fields": {
+              "body": [
+                {
+                  "width": "100%"
+                },
+                {
+                  "text-align": "left"
+                }
+              ]
+            }
+          }
+        }
+      },
+      "ap_tile": {
+        "default": [
+          {
+            "name": ""
+          },
+          {
+            "state": ""
+          },
+          {
+            "clients": ""
+          },
+          {
+            "cpu": ""
+          },
+          {
+            "mem": ""
+          },
+          {
+            "up": ""
+          },
+          {
+            "upd": ""
+          }
+        ],
+        "card": {
+          "type": "custom:button-card",
+          "tap_action": {
+            "action": "none"
+          },
+          "custom_fields": {
+            "body": "[[[\nconst g=e=>states[e]; const v=e=>g(e)?.state; const num=(e,d=0)=>{const x=parseFloat(v(e)); return isNaN(x)?'--':x.toFixed(d)};\nconst st=v('[[state]]')||'unknown'; const ok=st==='connected';\nconst up=g('[[up]]')?.state; const days=up&&!isNaN(Date.parse(up))?Math.floor((Date.now()-Date.parse(up))/86400000):null;\nconst upd=v('[[upd]]')==='on';\nconst chip=(t,val)=>`<div style=\"flex:1;border-radius:16px;background:var(--contrast4);padding:10px 12px;\"><div style=\"font-size:11px;color:var(--contrast12);\">${t}</div><div style=\"font-size:16px;color:var(--contrast20);\">${val}</div></div>`;\nreturn `<div style=\"display:flex;align-items:center;justify-content:space-between;\"><div style=\"display:flex;align-items:center;gap:8px;font-size:14px;color:var(--contrast20);\"><ha-icon icon=\"mdi:wifi\" style=\"--mdc-icon-size:20px;\"></ha-icon>[[name]]</div><span style=\"font-size:12px;padding:4px 12px;border-radius:100px;background:var(--contrast4);color:var(--contrast20);\">${ok?'Online':st}</span></div><div style=\"display:flex;gap:10px;margin-top:14px;\">${chip('Clients',num('[[clients]]'))}${chip('CPU',num('[[cpu]]')+'%')}${chip('Memory',num('[[mem]]')+'%')}</div><div style=\"margin-top:12px;font-size:12px;color:var(--contrast12);\">${days==null?'':'Up '+days+' d'}${upd?' · Firmware update available':''}</div>`;\n]]]"
+          },
+          "styles": {
+            "grid": [
+              {
+                "grid-template-areas": "\"body\""
+              },
+              {
+                "grid-template-columns": "1fr"
+              }
+            ],
+            "card": [
+              {
+                "border-radius": "24px"
+              },
+              {
+                "padding": "16px"
+              },
+              {
+                "background-color": "var(--contrast2)"
+              },
+              {
+                "--mdc-ripple-press-opacity": 0
+              }
+            ],
+            "custom_fields": {
+              "body": [
+                {
+                  "width": "100%"
+                },
+                {
+                  "text-align": "left"
+                }
+              ]
+            }
+          }
+        }
+      },
+      "section_title": {
+        "default": [
+          {
+            "text": ""
+          }
+        ],
+        "card": {
+          "type": "custom:button-card",
+          "name": "[[text]]",
+          "tap_action": {
+            "action": "none"
+          },
+          "styles": {
+            "card": [
+              {
+                "background": "none"
+              },
+              {
+                "padding": "8px 4px 0"
+              },
+              {
+                "--mdc-ripple-press-opacity": 0
+              }
+            ],
+            "name": [
+              {
+                "justify-self": "start"
+              },
+              {
+                "font-size": "13px"
+              },
+              {
+                "color": "var(--contrast12)"
+              },
+              {
+                "text-transform": "uppercase"
+              },
+              {
+                "letter-spacing": "1px"
+              }
+            ]
+          }
+        }
+      },
+      "tailscale_summary": {
+        "card": {
+          "type": "custom:button-card",
+          "tap_action": {
+            "action": "none"
+          },
+          "custom_fields": {
+            "body": "[[[ \nconst P='binary_sensor.', SUF='_connected_to_control';\nconst devs=Object.keys(states).filter(e=>e.startsWith(P)&&e.endsWith(SUF)&&states[e].attributes.friendly_name).map(e=>{\n  const base=e.slice(P.length,-SUF.length); const st=k=>states[k]?.state;\n  const name=(states[e].attributes.friendly_name||base).replace(/ connected to control$/i,'');\n  const noexp=st(P+base+'_key_expiry_disabled')==='on'; const expd=Date.parse(st('sensor.'+base+'_expires'));\n  const dleft=(!noexp&&!isNaN(expd)&&expd>Date.parse('2001-01-01'))?Math.floor((expd-Date.now())/86400000):null;\n  return {name,on:states[e].state==='on',ip:st('sensor.'+base+'_ip_address'),seen:Date.parse(st('sensor.'+base+'_last_seen')),dleft};\n});\nconst total=devs.length, online=devs.filter(d=>d.on).length;\nconst expiring=devs.filter(d=>d.dleft!==null&&d.dleft<30);\n\nconst chip=(t,v,c)=>`<div style=\"flex:1;border-radius:16px;background:var(--contrast4);padding:10px 12px;\"><div style=\"font-size:11px;color:var(--contrast12);\">${t}</div><div style=\"font-size:16px;color:${c||'var(--contrast20)'};\">${v}</div></div>`;\nreturn `<div style=\"display:flex;align-items:center;gap:8px;font-size:14px;color:var(--contrast20);\"><ha-icon icon=\"mdi:vpn\" style=\"--mdc-icon-size:20px;\"></ha-icon>Tailnet</div><div style=\"display:flex;gap:10px;margin-top:14px;\">${chip('Online',online+' / '+total)}${chip('Offline',total-online)}${chip('Key expiry',expiring.length?expiring.length+' soon':'OK',expiring.length?'var(--yellow)':'')}</div>`;\n]]]"
+          },
+          "styles": {
+            "grid": [
+              {
+                "grid-template-areas": "\"body\""
+              },
+              {
+                "grid-template-columns": "1fr"
+              }
+            ],
+            "card": [
+              {
+                "border-radius": "24px"
+              },
+              {
+                "padding": "16px"
+              },
+              {
+                "background-color": "var(--contrast2)"
+              },
+              {
+                "--mdc-ripple-press-opacity": 0
+              }
+            ],
+            "custom_fields": {
+              "body": [
+                {
+                  "width": "100%"
+                },
+                {
+                  "text-align": "left"
+                }
+              ]
+            }
+          }
+        }
+      },
+      "tailscale_devices": {
+        "card": {
+          "type": "custom:button-card",
+          "tap_action": {
+            "action": "none"
+          },
+          "custom_fields": {
+            "body": "[[[ \nconst P='binary_sensor.', SUF='_connected_to_control';\nconst devs=Object.keys(states).filter(e=>e.startsWith(P)&&e.endsWith(SUF)&&states[e].attributes.friendly_name).map(e=>{\n  const base=e.slice(P.length,-SUF.length); const st=k=>states[k]?.state;\n  const name=(states[e].attributes.friendly_name||base).replace(/ connected to control$/i,'');\n  const noexp=st(P+base+'_key_expiry_disabled')==='on'; const expd=Date.parse(st('sensor.'+base+'_expires'));\n  const dleft=(!noexp&&!isNaN(expd)&&expd>Date.parse('2001-01-01'))?Math.floor((expd-Date.now())/86400000):null;\n  return {name,on:states[e].state==='on',ip:st('sensor.'+base+'_ip_address'),seen:Date.parse(st('sensor.'+base+'_last_seen')),dleft};\n});\nconst total=devs.length, online=devs.filter(d=>d.on).length;\nconst expiring=devs.filter(d=>d.dleft!==null&&d.dleft<30);\n\nconst ago=t=>{if(isNaN(t))return '--';const m=Math.floor((Date.now()-t)/60000);if(m<2)return 'just now';if(m<60)return m+' min ago';const h=Math.floor(m/60);if(h<48)return h+' h ago';return Math.floor(h/24)+' d ago';};\ndevs.sort((a,b)=>(b.on-a.on)||a.name.localeCompare(b.name));\nconst row=d=>{const warn=d.dleft!==null&&d.dleft<30?`<span style=\"color:var(--yellow);margin-left:8px;\">${d.dleft<0?'key expired':'key expires in '+d.dleft+' d'}</span>`:'';\n return `<div style=\"display:flex;align-items:center;gap:12px;padding:9px 0;opacity:${d.on?1:0.45};\"><span style=\"width:9px;height:9px;border-radius:50%;flex:none;background:${d.on?'var(--green)':'var(--contrast8)'};\"></span><div style=\"flex:1;min-width:0;text-align:left;\"><div style=\"font-size:14px;color:var(--contrast20);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;\">${d.name}</div><div style=\"font-size:11px;color:var(--contrast12);\">${d.ip||'--'}${warn}</div></div><div style=\"font-size:11px;color:var(--contrast12);flex:none;\">${d.on?'online':ago(d.seen)}</div></div>`;};\nreturn `<div style=\"display:flex;flex-direction:column;\">${devs.map(row).join('')}</div>`;\n]]]"
+          },
+          "styles": {
+            "grid": [
+              {
+                "grid-template-areas": "\"body\""
+              },
+              {
+                "grid-template-columns": "1fr"
+              }
+            ],
+            "card": [
+              {
+                "border-radius": "24px"
+              },
+              {
+                "padding": "16px"
+              },
+              {
+                "background-color": "var(--contrast2)"
+              },
+              {
+                "--mdc-ripple-press-opacity": 0
+              }
+            ],
+            "custom_fields": {
+              "body": [
+                {
+                  "width": "100%"
+                },
+                {
+                  "text-align": "left"
+                }
+              ]
+            }
+          }
+        }
+      }
+    }
+  }
+}
