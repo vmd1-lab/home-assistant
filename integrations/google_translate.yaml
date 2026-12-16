@@ -1,2 +1,7 @@
+---
+# Text to speech.
+#
+# https://www.home-assistant.io/integrations/google_translate/
+#
 tts:
     - platform: google_translate

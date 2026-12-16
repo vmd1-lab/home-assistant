@@ -1,3 +1,4 @@
+---
 # Router (OpenWrt) metrics from Netdata at http://0.0.0.0/netdata/ . One request every 30 s feeds all sensors.
 rest:
   - resource: http://0.0.0.0/netdata/api/v1/allmetrics?format=json

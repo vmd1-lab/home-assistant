@@ -1,0 +1,6 @@
+---
+# Scenes made in the UI editor.
+#
+# https://www.home-assistant.io/integrations/scene/
+#
+scene: !include ../scenes.yaml

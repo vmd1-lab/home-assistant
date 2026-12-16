@@ -1,11 +1,5 @@
-automation: !include automations.yaml
-script: !include scripts.yaml
-scene: !include scenes.yaml
+---
+# Everything is configured in integrations/, one file per integration,
+# loaded as packages: https://www.home-assistant.io/docs/configuration/packages/
 homeassistant:
   packages: !include_dir_named integrations
-  # auth_providers redacted
-
-frontend:
-  themes: !include_dir_merge_named themes
-
-# auth_oidc redacted
