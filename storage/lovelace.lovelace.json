@@ -4058,7 +4058,7 @@
             "custom_fields": {
               "slider": [
                 {
-                  "visibility": "[[[ const m = entity && entity.attributes.supported_color_modes; return m && m.every(x => x === 'onoff') ? 'hidden' : 'visible' ]]]"
+                  "display": "[[[ const m = entity && entity.attributes.supported_color_modes; return m && m.every(x => x === 'onoff') ? 'none' : 'block' ]]]"
                 }
               ]
             }
